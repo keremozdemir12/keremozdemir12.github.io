@@ -110,7 +110,8 @@ footer { min-height:80px; gap:1em; border-top:1px solid #aa9e8d; }
 .idx .ar{grid-column:2;grid-row:1/4;align-self:center;width:18px;height:18px;color:var(--red);transition:transform 160ms cubic-bezier(.2,.8,.2,1)}
 .idx a:hover .ar{transform:translateX(3px)}
 .idx a:active .t{opacity:.7}
-@media(min-width:900px){.idx{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(40px,5vw,88px)}}
+.idx li:last-child a{border-bottom:0}
+@media(min-width:900px){.idx{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(40px,5vw,88px)}.idx li:nth-last-child(2):nth-child(odd) a,.idx li:nth-last-child(2):nth-child(even) a{border-bottom:0}}
 @media(max-width:720px){.wrap{width:calc(100% - 48px)}.shelf{padding-top:56px}.shelf h2{font-size:2rem;margin-bottom:10px}.story.feat{gap:18px}.story.feat h3{font-size:1.6rem;line-height:1.12}}
 @media(prefers-reduced-motion:reduce){.idx .ar{transition:none}.idx a:hover .ar{transform:none}}
 </style></head><body>
