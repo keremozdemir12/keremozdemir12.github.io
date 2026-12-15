@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude'a bağladığım 5 uygulama</title>
+<meta name="description" content="Obsidian, tarayıcı, Supabase, bilgisayar ekranı ve iPhone simülatörü Claude'a nasıl bağlanır: kurulum adımları ve ilk denemeler.">
+<meta property="og:title" content="Claude'a bağladığım 5 uygulama">
+<meta property="og:description" content="Obsidian, tarayıcı, Supabase, ekran ve simülatör: kurulum adımları. Kerem Özdemir">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://keremozdemir12.github.io/claude-baglantilari/">
+<meta name="theme-color" content="#F2E8D5">
+<meta name="color-scheme" content="light">
+<style>
+@font-face { font-family: "Young Serif"; src: url("YoungSerif.ttf") format("truetype"); font-display: swap; }
+:root {
+  --bg: #F2E8D5; --card: #FBF6EC; --fg: #14213D; --soft: rgba(20,33,61,.68); --faint: rgba(20,33,61,.12);
+  --red: #C8102E; --navy: #14213D; --cream: #F2E8D5;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--fg); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+       -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+.wrap { max-width: 560px; margin: 0 auto; padding: 0 16px calc(48px + env(safe-area-inset-bottom)); }
+h1, h2, .serif { font-family: "Young Serif", Georgia, serif; font-weight: 400; font-feature-settings: "lnum" 1; }
+header { padding: 44px 0 26px; }
+.kicker { font-family: "Young Serif", serif; color: var(--red); font-size: 16px; letter-spacing: .02em; }
+h1 { font-size: clamp(36px, 10vw, 52px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 14px; }
+.wrap p a, .where a { color: inherit; text-underline-offset: .2em; }
+header p + p { margin-top: 10px; }
+header p { color: var(--soft); font-size: 17px; }
+.tool { background: var(--card); border: 1px solid var(--faint); border-radius: 20px; padding: 20px 18px 18px; margin-top: 12px; }
+.tool .n { font-family: "Young Serif", serif; color: var(--red); font-size: 15px; }
+h2 { font-size: 26px; line-height: 1.15; letter-spacing: -.01em; margin: 2px 0 2px; }
+.tool .alt { font-size: 14px; color: var(--soft); }
+.tool p { margin: 10px 0 0; }
+.try { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--bg); font-size: 15.5px; }
+.try b { font-weight: 650; display: block; font-size: 13px; letter-spacing: .03em; color: var(--soft); margin-bottom: 2px; }
+.where { margin-top: 10px; font-size: 14px; color: var(--soft); }
+.btns { display: flex; gap: 8px; margin-top: 14px; }
+.btn { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 18px; border-radius: 14px;
+       background: var(--navy); color: var(--cream); font: 600 16.5px/1.2 -apple-system, BlinkMacSystemFont, sans-serif;
+       text-decoration: none; border: 0; cursor: pointer; transition: transform 100ms ease-out, opacity 100ms ease-out; }
+.btn.ghost { flex: 0 0 auto; background: transparent; color: var(--navy); border: 1.5px solid var(--faint); }
+.btn:active { transform: scale(.97); opacity: .9; }
+.btn:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+footer { margin-top: 28px; padding: 22px 18px; border-radius: 20px; background: var(--navy); color: var(--cream); }
+footer .serif { font-size: 23px; line-height: 1.2; }
+footer p { color: rgba(242,232,213,.78); font-size: 15.5px; margin-top: 8px; }
+footer .btns { margin-top: 16px; flex-wrap: wrap; }
+footer .btn { background: var(--cream); color: var(--navy); }
+footer .btn.ghost { background: transparent; color: var(--cream); border-color: rgba(242,232,213,.3); }
+footer .ig { color: var(--cream); text-decoration: none; border-bottom: 1px solid #E0324B; }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); opacity: 0;
+         background: var(--navy); color: var(--cream); padding: 10px 16px; border-radius: 999px; font-size: 15px; pointer-events: none;
+         transition: opacity 180ms ease, transform 180ms ease; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) {
+  .btn, .toast { transition: opacity 150ms ease; }
+  .btn:active { transform: none; }
+  .toast, .toast.on { transform: translate(-50%, 0); }
+}
+.back-guide { display:inline-flex; align-items:center; gap:.45em; min-height:44px; margin:0 0 .45em; color:inherit; font:600 .95rem/1.25 system-ui,sans-serif; text-decoration:underline; text-underline-offset:.22em; }
+.back-guide:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+header:has(.back-guide) { padding-top:12px; }
+footer .back-guide { margin:.4em 0 0; color:inherit; }
+.code { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--navy); color: var(--cream); font: 14.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto; white-space: pre; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back-guide" href="/#rehber-claude-baglantilari"><span aria-hidden="true">←</span> Rehberlere dön</a>
+    <div class="kicker">Videodaki 5 bağlantı</div>
+    <h1>Claude'a bağladığım 5 uygulama</h1>
+    <p>Beşini de Claude'un masaüstü uygulamasındaki Code sekmesinde kullanıyorum. Hepsini birden kurma: işine en çok yarayanla başla.</p>
+    <p>Code sekmesi ücretli planlarda açılıyor (Pro ve üstü). Henüz kurmadıysan önce <a href="https://keremozdemir12.github.io/claude-code-ilk-adim/">ilk adım rehberine</a> bak.</p>
+  </header>
+
+  <section class="tool">
+    <div class="n">1</div>
+    <h2>Obsidian</h2>
+    <div class="alt">Notlarımı okuyor, günlüğüme yazıyor</div>
+    <p>En kolayı bu, çünkü kurulacak bir bağlantı yok. Obsidian notları bilgisayarında düz metin dosyası olarak tutuyor, Claude da klasördeki dosyaları okuyabiliyor.</p>
+    <p>Code sekmesinde yeni oturum açarken klasör olarak Obsidian kasanı seç. Bu kadar.</p>
+    <div class="try"><b>İLK DENEME</b>Son bir haftada değişen notlarımı oku, yarım kalan işleri listele. Hiçbir notu değiştirme.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="Son bir haftada değişen notlarımı oku, yarım kalan işleri listele. Hiçbir notu değiştirme.">Denemeyi kopyala</button></div>
+    <div class="where">Notların önemliyse önce kasanın bir yedeğini al.</div>
+  </section>
+  <section class="tool">
+    <div class="n">2</div>
+    <h2>Tarayıcı</h2>
+    <div class="alt">Form dolduruyor, tıklıyor</div>
+    <p>Claude'un Chrome eklentisini kur ve aynı Claude hesabıyla giriş yap. Claude kendi sekmesini açıyor, sen de ne yaptığını izliyorsun. Giriş yaptığın siteleri senin hesabınla kullanıyor.</p>
+    <div class="btns"><a class="btn" href="https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn">Eklentiyi aç</a></div>
+    <p>Terminalden kullanıyorsan şöyle başlat:</p>
+    <div class="code">claude --chrome</div>
+    <div class="try"><b>İLK DENEME</b>Chrome'da şu sayfayı aç, formu verdiğim bilgilerle doldur ama gönderme. Göndermeden önce bana göster.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="Chrome'da şu sayfayı aç, formu verdiğim bilgilerle doldur ama gönderme. Göndermeden önce bana göster.">Denemeyi kopyala</button></div>
+    <div class="where">Şifreni ve kart bilgini kendin gir, Claude'a yazma.</div>
+  </section>
+  <section class="tool">
+    <div class="n">3</div>
+    <h2>Supabase</h2>
+    <div class="alt">Uygulamamın verisine bakıyor</div>
+    <p>Supabase bir veri tabanı hizmeti. Uygulama ya da site yapmıyorsan bu adımı geç.</p>
+    <p>Terminalde projenin klasörüne gir, PROJE_KODU yerine kendi proje kodunu yazıp çalıştır. Kodu Supabase'de projenin adres satırında görürsün.</p>
+    <div class="code">claude mcp add --scope project --transport http supabase "https://mcp.supabase.com/mcp?project_ref=PROJE_KODU&amp;read_only=true"</div>
+    <div class="btns"><button class="btn" type="button" data-copy="claude mcp add --scope project --transport http supabase &quot;https://mcp.supabase.com/mcp?project_ref=PROJE_KODU&amp;read_only=true&quot;">Komutu kopyala</button><a class="btn ghost" href="https://supabase.com/docs/guides/getting-started/mcp">Belge</a></div>
+    <p>Sonra terminalde <b>claude</b> yazıp aç, <b>/mcp</b> yaz, supabase'i seçip giriş yap.</p>
+    <div class="try"><b>İLK DENEME</b>Veri tabanımdaki tabloları listele. Her birinin ne tuttuğunu tek cümleyle anlat.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="Veri tabanımdaki tabloları listele. Her birinin ne tuttuğunu tek cümleyle anlat.">Denemeyi kopyala</button></div>
+    <div class="where">Komuttaki read_only=true yüzünden Claude veriyi okur ama değiştiremez. Düzeltme de yapsın istersen o kısmı çıkarman gerekir. Bunu gerçek kullanıcı verisi olan projede değil, deneme projesinde yap.</div>
+  </section>
+  <section class="tool">
+    <div class="n">4</div>
+    <h2>Bilgisayar ekranı</h2>
+    <div class="alt">Ekranımı görüyor, uygulamalara tıklıyor</div>
+    <p>Masaüstü uygulamasında Settings > Capabilities bölümüne gir, <b>Enable computer use</b> seçeneğini aç.</p>
+    <p>Mac'te iki izin daha istiyor: Erişilebilirlik ve Ekran Kaydı. İkisini de Sistem Ayarları'ndan veriyorsun. macOS 14 ya da üstü gerekiyor. Windows'ta düğmeyi açman yeterli.</p>
+    <div class="try"><b>İLK DENEME</b>Notlar uygulamasını aç, ekranda ne gördüğünü anlat. Bir şey silme ya da değiştirme.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="Notlar uygulamasını aç, ekranda ne gördüğünü anlat. Bir şey silme ya da değiştirme.">Denemeyi kopyala</button></div>
+    <div class="where">Claude yeni bir uygulamayı kullanmadan önce izin istiyor. Banka ya da özel mesaj açıkken deneme.</div>
+  </section>
+  <section class="tool">
+    <div class="n">5</div>
+    <h2>iPhone simülatörü</h2>
+    <div class="alt">Uygulamamı açıp deniyor</div>
+    <p>Sadece Mac'te çalışıyor ve iPhone uygulaması yapanlar için. App Store'dan Xcode'u, Xcode'un içinden de iOS platformunu kur.</p>
+    <p>Başka ayar yok. Code sekmesinde uygulamanın klasörünü aç ve çalıştırmasını iste: simülatör sohbetin yanında açılıyor.</p>
+    <div class="btns"><a class="btn ghost" style="flex:1" href="https://developer.apple.com/xcode/">Xcode sayfası</a></div>
+    <div class="try"><b>İLK DENEME</b>Uygulamayı simülatörde çalıştır, ilk açılıştan ana ekrana kadar ilerle. Taşan ya da okunmayan yerleri ekran görüntüsüyle göster.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="Uygulamayı simülatörde çalıştır, ilk açılıştan ana ekrana kadar ilerle. Taşan ya da okunmayan yerleri ekran görüntüsüyle göster.">Denemeyi kopyala</button></div>
+  </section>
+
+  <footer>
+    <div class="serif">İşine yarayacak birine gönder.</div>
+    <p>Yapay zekânın suyunu sıkıyoruz: her gün bir araç, bir ayar ya da bir kısa yol paylaşıyorum. Takipte kal: <a class="ig" href="https://www.instagram.com/itskeremozdemir/">@itskeremozdemir</a></p>
+    <div class="btns">
+      <button class="btn" type="button" id="share">Bu sayfayı gönder</button>
+      <a class="btn ghost" href="https://www.instagram.com/itskeremozdemir/">Instagram</a>
+    </div>
+  <a class="back-guide" href="/#rehber-claude-baglantilari"><span aria-hidden="true">←</span> Rehberlere dön</a>
+</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const toast = document.getElementById('toast');
+let t;
+function say(msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('on'), 1800); }
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); say('Kopyalandı'); }
+  catch (e) { prompt('Kopyala:', text); }
+}
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copy(b.dataset.copy)));
+document.getElementById('share').addEventListener('click', async () => {
+  const url = 'https://keremozdemir12.github.io/claude-baglantilari/';
+  if (navigator.share) {
+    try { await navigator.share({ title: "Claude'a bağladığım 5 uygulama", url }); } catch (e) {}
+  } else { copy(url); }
+});
+</script>
+</body>
+</html>
