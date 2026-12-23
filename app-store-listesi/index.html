@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>App Store’a göndermeden önce</title>
+<meta name="description" content="İlk uygulamanı App Store’a göndermeden önce bakman gereken 10 madde.">
+<meta property="og:title" content="App Store’a göndermeden önce">
+<meta property="og:description" content="Göndermeden önce bakılacak 10 madde. Kerem Özdemir">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://keremozdemir12.github.io/app-store-listesi/">
+<meta name="theme-color" content="#F2E8D5">
+<meta name="color-scheme" content="light">
+<style>
+@font-face { font-family: "Young Serif"; src: url("YoungSerif.ttf") format("truetype"); font-display: swap; }
+:root {
+  --bg: #F2E8D5; --card: #FBF6EC; --fg: #14213D; --soft: rgba(20,33,61,.68); --faint: rgba(20,33,61,.12);
+  --red: #C8102E; --navy: #14213D; --cream: #F2E8D5;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--fg); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+       -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+.wrap { max-width: 560px; margin: 0 auto; padding: 0 16px calc(48px + env(safe-area-inset-bottom)); }
+h1, h2, .serif { font-family: "Young Serif", Georgia, serif; font-weight: 400; font-feature-settings: "lnum" 1; }
+header { padding: 44px 0 26px; }
+.kicker { font-family: "Young Serif", serif; color: var(--red); font-size: 16px; letter-spacing: .02em; }
+h1 { font-size: clamp(36px, 10vw, 52px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 14px; }
+.wrap p a, .where a { color: inherit; text-underline-offset: .2em; }
+header p + p { margin-top: 10px; }
+header p { color: var(--soft); font-size: 17px; }
+.tool { background: var(--card); border: 1px solid var(--faint); border-radius: 20px; padding: 20px 18px 18px; margin-top: 12px; }
+.tool .n { font-family: "Young Serif", serif; color: var(--red); font-size: 15px; }
+h2 { font-size: 26px; line-height: 1.15; letter-spacing: -.01em; margin: 2px 0 2px; }
+.tool .alt { font-size: 14px; color: var(--soft); }
+.tool p { margin: 10px 0 0; }
+.try { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--bg); font-size: 15.5px; }
+.try b { font-weight: 650; display: block; font-size: 13px; letter-spacing: .03em; color: var(--soft); margin-bottom: 2px; }
+.where { margin-top: 10px; font-size: 14px; color: var(--soft); }
+.btns { display: flex; gap: 8px; margin-top: 14px; }
+.btn { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 18px; border-radius: 14px;
+       background: var(--navy); color: var(--cream); font: 600 16.5px/1.2 -apple-system, BlinkMacSystemFont, sans-serif;
+       text-decoration: none; border: 0; cursor: pointer; transition: transform 100ms ease-out, opacity 100ms ease-out; }
+.btn.ghost { flex: 0 0 auto; background: transparent; color: var(--navy); border: 1.5px solid var(--faint); }
+.btn:active { transform: scale(.97); opacity: .9; }
+.btn:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+footer { margin-top: 28px; padding: 22px 18px; border-radius: 20px; background: var(--navy); color: var(--cream); }
+footer .serif { font-size: 23px; line-height: 1.2; }
+footer p { color: rgba(242,232,213,.78); font-size: 15.5px; margin-top: 8px; }
+footer .btns { margin-top: 16px; flex-wrap: wrap; }
+footer .btn { background: var(--cream); color: var(--navy); }
+footer .btn.ghost { background: transparent; color: var(--cream); border-color: rgba(242,232,213,.3); }
+footer .ig { color: var(--cream); text-decoration: none; border-bottom: 1px solid #E0324B; }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); opacity: 0;
+         background: var(--navy); color: var(--cream); padding: 10px 16px; border-radius: 999px; font-size: 15px; pointer-events: none;
+         transition: opacity 180ms ease, transform 180ms ease; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) {
+  .btn, .toast { transition: opacity 150ms ease; }
+  .btn:active { transform: none; }
+  .toast, .toast.on { transform: translate(-50%, 0); }
+}
+.back-guide { display:inline-flex; align-items:center; gap:.45em; min-height:44px; margin:0 0 .45em; color:inherit; font:600 .95rem/1.25 system-ui,sans-serif; text-decoration:underline; text-underline-offset:.22em; }
+.back-guide:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+header:has(.back-guide) { padding-top:12px; }
+footer .back-guide { margin:.4em 0 0; color:inherit; }
+.code { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--navy); color: var(--cream); font: 14.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto; white-space: pre; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back-guide" href="/#rehber-app-store-listesi"><span aria-hidden="true">←</span> Rehberlere dön</a>
+    <div class="kicker">Kontrol listesinin tamamı</div>
+    <h1>App Store’a göndermeden önce</h1>
+    <p>Videodaki beş adım ve videoya sığmayan beş madde daha, yapman gereken sırayla. Bilgiler 23 Aralık 2026’da Apple’ın kendi sayfalarından kontrol edildi.</p>
+  </header>
+
+  <section class="tool">
+    <div class="n">1</div>
+    <h2>Developer hesabını aç</h2>
+    <p>Apple hesabının bölgesi Türkiye olsun, iki adımlı doğrulama açık olsun. Bireysel hesapta mağazada satıcı olarak gerçek adın görünür: takma ad ya da marka adı yazma.</p>
+    <div class="where">Yıllık ücret 99 dolar, bölgeye göre değişebiliyor. <a href="https://developer.apple.com/support/enrollment/">Kayıt koşulları</a></div>
+  </section>
+  <section class="tool">
+    <div class="n">2</div>
+    <h2>Paid Apps sözleşmesini imzala</h2>
+    <p>App Store Connect’te Business bölümünden, Agreements sekmesinde. İmzalamadan ücretli uygulama ya da uygulama içi satın alma satamazsın.</p>
+    <p>Uygulaman tamamen ücretsizse bu adımı ve bir sonrakini atlayabilirsin.</p>
+    <div class="where"><a href="https://developer.apple.com/help/app-store-connect/manage-agreements/sign-and-update-agreements">Sözleşme adımları</a></div>
+  </section>
+  <section class="tool">
+    <div class="n">3</div>
+    <h2>Small Business Program’a başvur</h2>
+    <p>Yıllık gelirin 1 milyon doların altındaysa komisyon %30 yerine %15 olur. Başvurudan önce Paid Apps sözleşmesini kabul etmiş olman gerekiyor, o yüzden sıra böyle.</p>
+    <p>İndirim hemen başlamıyor: onay aldığın mali ay bittikten 15 gün sonra devreye giriyor. Erken başvurmanın sebebi bu.</p>
+    <div class="where"><a href="https://developer.apple.com/app-store/small-business-program/">Program sayfası</a></div>
+  </section>
+  <section class="tool">
+    <div class="n">4</div>
+    <h2>Gizlilik kısmını boş bırakma</h2>
+    <p>Gizlilik politikanın adresi herkese açık olsun ve açıldığını telefonundan dene. Aynı bağlantı uygulamanın içinde de bulunsun.</p>
+    <p>App Privacy sorularını veri toplamıyorsan bile cevapla. Kullandığın analiz ve reklam araçlarının topladığı veriyi de say.</p>
+    <div class="where"><a href="https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy">App Privacy rehberi</a></div>
+  </section>
+  <section class="tool">
+    <div class="n">5</div>
+    <h2>Mağaza görsellerini doğru ölçüde yükle</h2>
+    <p>iPhone için 1179 x 2556 ya da 1206 x 2622 piksel. Uygulaman iPad’de de çalışıyorsa 13 inç iPad görseli de gerekiyor: 2064 x 2752 ya da 2048 x 2732.</p>
+    <p>JPG ya da PNG olsun, saydam alan içermesin. En az 1, en çok 10 görsel yükleyebilirsin.</p>
+    <div class="where"><a href="https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/">Güncel ölçü tablosu</a></div>
+  </section>
+  <section class="tool">
+    <div class="n">6</div>
+    <h2>Anahtar kelimeleri doldur</h2>
+    <p>Keywords alanında 100 baytın var. Türkçe harfler (ş, ğ, ı gibi) iki bayt tutuyor, yani 100 harften az sığabilir. Uygulama adı en fazla 30 karakter.</p>
+  </section>
+  <section class="tool">
+    <div class="n">7</div>
+    <h2>Giriş varsa deneme hesabı ver</h2>
+    <p>İnceleyen kişi uygulamana giremezse onay veremez. İnceleme notlarına çalışan bir kullanıcı adı ve şifre yaz, sunucunun açık olduğundan emin ol.</p>
+    <div class="where"><a href="https://developer.apple.com/app-store/review/guidelines/">İnceleme kuralları, 2.1</a></div>
+  </section>
+  <section class="tool">
+    <div class="n">8</div>
+    <h2>Hesap silmeyi uygulamaya koy</h2>
+    <p>Uygulamanda hesap açılıyorsa silme işlemi de uygulamanın içinden başlatılabilmeli. “Bize e-posta at” demek çoğu uygulama için yetmiyor.</p>
+    <div class="where"><a href="https://developer.apple.com/support/offering-account-deletion-in-your-app">Hesap silme kuralı</a></div>
+  </section>
+  <section class="tool">
+    <div class="n">9</div>
+    <h2>Abonelik varsa ekranını kontrol et</h2>
+    <p>Fiyatı ve karşılığında ne verdiğini satın almadan önce açıkça yaz. Satın alımları geri yükleme düğmesi de olsun.</p>
+  </section>
+  <section class="tool">
+    <div class="n">10</div>
+    <h2>Destek adresini dene</h2>
+    <p>Destek bağlantısı zorunlu ve açılan sayfada sana ulaşılabilecek gerçek bir iletişim bilgisi olmalı. Son kez telefondan tıkla, sonra gönder.</p>
+  </section>
+
+  <footer>
+    <div class="serif">İlk uygulamasını yayınlamak üzere olan arkadaşına gönder.</div>
+    <p>Her gün bir yapay zekâ ipucu paylaşıyorum. Takipte kal: <a class="ig" href="https://www.instagram.com/itskeremozdemir/">@itskeremozdemir</a></p>
+    <div class="btns">
+      <button class="btn" type="button" id="share">Bu sayfayı gönder</button>
+      <a class="btn ghost" href="https://www.instagram.com/itskeremozdemir/">Instagram</a>
+    </div>
+  <a class="back-guide" href="/#rehber-app-store-listesi"><span aria-hidden="true">←</span> Rehberlere dön</a>
+</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const toast = document.getElementById('toast');
+let t;
+function say(msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('on'), 1800); }
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); say('Kopyalandı'); }
+  catch (e) { prompt('Kopyala:', text); }
+}
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copy(b.dataset.copy)));
+document.getElementById('share').addEventListener('click', async () => {
+  const url = 'https://keremozdemir12.github.io/app-store-listesi/';
+  if (navigator.share) {
+    try { await navigator.share({ title: "App Store’a göndermeden önce", url }); } catch (e) {}
+  } else { copy(url); }
+});
+</script>
+</body>
+</html>
