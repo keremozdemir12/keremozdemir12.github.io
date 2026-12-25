@@ -1,0 +1,2316 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Introduction to Microeconomics: Week 2 Deneme Testi</title>
+  <style>
+    :root {
+      --bg: #F2F5F9;
+      --bg-subtle: #E6ECF4;
+      --surface: #FFFFFF;
+      --surface-muted: #F7F9FC;
+      --surface-glass: rgba(242, 245, 249, 0.84);
+      --ink: #121824;
+      --ink-secondary: #475266;
+      --ink-muted: #657187;
+      --border: #DCE3EE;
+      --border-strong: #C3CEDA;
+      --accent: #163C6B;
+      --accent-hover: #0F2C50;
+      --accent-soft: #E8F0FA;
+      --accent-border: #B7CCE8;
+      --correct: #146644;
+      --correct-soft: #EAF6F0;
+      --correct-border: #A9DAC2;
+      --wrong: #A82B24;
+      --wrong-soft: #FCEFEE;
+      --wrong-border: #EAB8B5;
+      --focus: #8A4F0F;
+      --focus-soft: #FBF3E6;
+      --focus-border: #E6CCA3;
+      --shadow-sm: 0 1px 2px rgba(18, 24, 36, 0.05);
+      --shadow-md: 0 8px 24px -6px rgba(18, 24, 36, 0.08), 0 2px 6px -1px rgba(18, 24, 36, 0.04);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+      --font-serif: "Iowan Old Style", Georgia, "Palatino Linotype", "Book Antiqua", serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      accent-color: var(--accent);
+      caret-color: var(--accent);
+    }
+
+    ::selection {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+      border: 2px solid var(--bg);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--ink-muted);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sticky translucent header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.125rem, 2.2vw, 1.35rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .brand-meta {
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dot-sep {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      display: inline-block;
+    }
+
+    /* Segmented mode switch */
+    .mode-switch {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 3px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 100ms ease-out, box-shadow 180ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .mode-btn:hover:not([aria-pressed="true"]) {
+      color: var(--ink);
+    }
+
+    .mode-btn:active {
+      transform: scale(0.97);
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Main container */
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Inline confirmation banner for mode switch */
+    .confirm-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--focus-soft);
+      border: 1px solid var(--focus-border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      color: var(--focus);
+      font-size: 0.9rem;
+    }
+
+    .confirm-banner.visible {
+      display: flex;
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Mode info strip */
+    .mode-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    .mode-description {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-description svg {
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .progress-summary {
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 0.875rem;
+    }
+
+    /* Thin progress track */
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 280ms var(--ease-out);
+    }
+
+    /* Question navigator grid */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .nav-pill {
+      appearance: none;
+      position: relative;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.825rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, transform 90ms ease-out;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .nav-pill:active {
+      transform: scale(0.95);
+    }
+
+    .nav-pill.is-weak::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--focus);
+      opacity: 0.7;
+    }
+
+    .nav-pill.is-answered {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .nav-pill.is-correct {
+      background: var(--correct-soft);
+      border-color: var(--correct-border);
+      color: var(--correct);
+    }
+
+    .nav-pill.is-wrong {
+      background: var(--wrong-soft);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+    }
+
+    .nav-pill.is-current {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .nav-pill.is-current.is-correct {
+      border-color: var(--correct);
+      box-shadow: 0 0 0 2px var(--correct-soft);
+      color: var(--correct);
+    }
+
+    .nav-pill.is-current.is-wrong {
+      border-color: var(--wrong);
+      box-shadow: 0 0 0 2px var(--wrong-soft);
+      color: var(--wrong);
+    }
+
+    /* Main Question Sheet */
+    .sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: clamp(22px, 4vw, 36px);
+      transition: opacity 200ms var(--ease-out);
+    }
+
+    .question-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .q-counter {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    .tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.2;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+    }
+
+    .tag-focus {
+      background: var(--focus-soft);
+      border-color: var(--focus-border);
+      color: var(--focus);
+    }
+
+    .question-stem {
+      margin: 0 0 24px;
+      font-size: clamp(1.0625rem, 2vw, 1.2rem);
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink);
+      max-width: 68ch;
+      letter-spacing: -0.01em;
+    }
+
+    /* Options list */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.96875rem;
+      line-height: 1.45;
+      transition: border-color 150ms ease, background-color 150ms ease, transform 90ms ease-out, box-shadow 150ms ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-border);
+      background: var(--surface-muted);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+      font-size: 0.825rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: -1px;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .option-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .option-status {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      margin-top: 2px;
+    }
+
+    /* Option states */
+    .option-btn.is-selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-btn.is-selected .option-letter {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .option-btn.is-correct {
+      border-color: var(--correct);
+      background: var(--correct-soft);
+    }
+
+    .option-btn.is-correct .option-letter {
+      background: var(--correct);
+      border-color: var(--correct);
+      color: #FFFFFF;
+    }
+
+    .option-btn.is-wrong {
+      border-color: var(--wrong);
+      background: var(--wrong-soft);
+    }
+
+    .option-btn.is-wrong .option-letter {
+      background: var(--wrong);
+      border-color: var(--wrong);
+      color: #FFFFFF;
+    }
+
+    .option-btn.is-muted {
+      opacity: 0.62;
+    }
+
+    /* Explanation block (full border, no single-side bar) */
+    .explanation-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      animation: reveal 220ms var(--ease-out);
+    }
+
+    .explanation-box.is-correct {
+      background: var(--correct-soft);
+      border-color: var(--correct-border);
+    }
+
+    .explanation-box.is-wrong {
+      background: var(--wrong-soft);
+      border-color: var(--wrong-border);
+    }
+
+    .explanation-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .explanation-box.is-correct .explanation-head {
+      color: var(--correct);
+    }
+
+    .explanation-box.is-wrong .explanation-head {
+      color: var(--wrong);
+    }
+
+    .explanation-body {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--ink);
+      max-width: 68ch;
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Sheet Footer Actions */
+    .sheet-footer {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 90ms ease-out;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.975);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-muted);
+      border-color: var(--ink-muted);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 10px 12px;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.83rem;
+      border-radius: 8px;
+    }
+
+    .kbd-hint {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    kbd {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+    }
+
+    /* Inline finish warning for unanswered exam questions */
+    .finish-warning {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--focus-soft);
+      border: 1px solid var(--focus-border);
+      color: var(--focus);
+      font-size: 0.9rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .finish-warning.visible {
+      display: flex;
+    }
+
+    /* Results view */
+    .results-view {
+      display: none;
+      flex-direction: column;
+      gap: 24px;
+      animation: reveal 240ms var(--ease-out);
+    }
+
+    .results-view.visible {
+      display: flex;
+    }
+
+    .score-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: clamp(24px, 4vw, 36px);
+    }
+
+    .score-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .score-heading {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .score-subtitle {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+    }
+
+    .score-figure {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .score-percent {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+    }
+
+    .score-fraction {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    /* Compact stats bar (not nested cards, clean typographic columns) */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      padding: 20px 0 0;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .stat-value.is-correct { color: var(--correct); }
+    .stat-value.is-wrong { color: var(--wrong); }
+    .stat-value.is-focus { color: var(--focus); }
+
+    .result-actions {
+      margin-top: 22px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Section blocks inside results */
+    .section-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(20px, 3.5vw, 30px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-title {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .section-lead {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Missed topics list */
+    .missed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .missed-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: var(--wrong-soft);
+      border: 1px solid var(--wrong-border);
+    }
+
+    .missed-topic-name {
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .missed-meta {
+      font-size: 0.85rem;
+      color: var(--wrong);
+      font-weight: 600;
+    }
+
+    .missed-q-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .q-jump-btn {
+      appearance: none;
+      border: 1px solid var(--wrong-border);
+      background: var(--surface);
+      color: var(--wrong);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .q-jump-btn:hover {
+      background: var(--wrong);
+      color: #FFFFFF;
+    }
+
+    .all-clear {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--correct-soft);
+      border: 1px solid var(--correct-border);
+      color: var(--correct);
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+
+    /* Topic breakdown table */
+    .topic-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .topic-table th,
+    .topic-table td {
+      text-align: left;
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .topic-table th {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .topic-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .bar-cell {
+      width: 34%;
+      min-width: 110px;
+    }
+
+    .mini-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .mini-fill.is-perfect { background: var(--correct); }
+    .mini-fill.is-low { background: var(--wrong); }
+
+    /* Filter tabs for full review */
+    .review-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .filter-group {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .review-row {
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .review-row:first-child {
+      border-top: 0;
+      padding-top: 4px;
+    }
+
+    .review-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .review-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .review-status.is-correct {
+      background: var(--correct-soft);
+      color: var(--correct);
+    }
+
+    .review-status.is-wrong {
+      background: var(--wrong-soft);
+      color: var(--wrong);
+    }
+
+    .review-status.is-blank {
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+    }
+
+    .review-stem {
+      margin: 0 0 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--ink);
+      max-width: 68ch;
+    }
+
+    .review-answers {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+
+    .review-ans-line {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .review-ans-label {
+      color: var(--ink-muted);
+      font-weight: 600;
+      min-width: 112px;
+    }
+
+    .review-ans-val.is-correct { color: var(--correct); font-weight: 600; }
+    .review-ans-val.is-wrong { color: var(--wrong); font-weight: 600; }
+
+    .review-explanation {
+      margin: 0;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+    }
+
+    .review-explanation strong {
+      color: var(--ink);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 680px) {
+      .nav-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .stat-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kbd-hint {
+        display: none;
+      }
+      .topbar-inner {
+        padding: 12px 16px;
+      }
+      .dot-sep {
+        display: none;
+      }
+      .brand-meta {
+        gap: 2px 10px;
+      }
+      .container {
+        padding: 18px 14px 48px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .topbar {
+        background: var(--bg);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      :root {
+        --border: #9E9789;
+        --border-strong: #6B655A;
+        --ink-secondary: #2B2F36;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1 class="brand-title">Introduction to Microeconomics: Week 2</h1>
+        <div class="brand-meta">
+          <span class="tabular" id="meta-count">20 soru</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span>10 soru zayıf konulara odaklı (Price Elasticity, Demand Curve Shifts)</span>
+        </div>
+      </div>
+
+      <div class="mode-switch" role="group" aria-label="Test modu seçimi">
+        <button type="button" class="mode-btn" id="btn-mode-study" aria-pressed="true">Çalışma Modu</button>
+        <button type="button" class="mode-btn" id="btn-mode-exam" aria-pressed="false">Sınav Modu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Mode switch confirmation when progress exists -->
+    <div class="confirm-banner" id="mode-confirm" role="alert">
+      <span id="mode-confirm-text">Modu değiştirdiğinizde mevcut yanıtlarınız sıfırlanır. Devam edilsin mi?</span>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-confirm-switch">Sıfırla ve Geç</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-switch">Vazgeç</button>
+      </div>
+    </div>
+
+    <!-- Active Quiz View -->
+    <section id="quiz-view" aria-label="Deneme testi">
+      <div class="mode-strip">
+        <div class="mode-description" id="mode-desc">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 16v-4"></path>
+            <path d="M12 8h.01"></path>
+          </svg>
+          <span id="mode-desc-text">Çalışma Modu: Şıkkı tıkladığınız anda doğru cevap ve Türkçe açıklama görünür.</span>
+        </div>
+        <div class="progress-summary tabular" id="progress-text">0 / 20 yanıtlandı</div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <nav class="nav-grid" id="nav-grid" aria-label="Soru numaraları"></nav>
+
+      <article class="sheet" id="question-sheet">
+        <div class="question-header">
+          <span class="q-counter tabular" id="q-counter">Soru 1 / 20</span>
+          <div class="tags" id="q-tags"></div>
+        </div>
+
+        <h2 class="question-stem" id="q-stem"></h2>
+
+        <div class="options" id="q-options" role="radiogroup" aria-labelledby="q-stem"></div>
+
+        <div class="explanation-box hidden" id="explanation-box" aria-live="polite">
+          <div class="explanation-head" id="explanation-head"></div>
+          <p class="explanation-body" id="explanation-body"></p>
+        </div>
+
+        <div class="finish-warning" id="finish-warning" role="alert">
+          <span id="finish-warning-text">Henüz yanıtlamadığınız sorular var. Yine de testi bitirmek istiyor musunuz?</span>
+          <div class="confirm-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-force-finish">Yine de Bitir</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-dismiss-finish">Devam Et</button>
+          </div>
+        </div>
+
+        <div class="sheet-footer">
+          <div class="nav-actions">
+            <button type="button" class="btn btn-secondary" id="btn-prev">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6"></path>
+              </svg>
+              Önceki
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-next">
+              Sonraki
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="nav-actions">
+            <button type="button" class="btn btn-ghost" id="btn-reset-inline">Sıfırla</button>
+            <button type="button" class="btn btn-secondary" id="btn-finish">Testi Bitir</button>
+          </div>
+        </div>
+
+        <div class="kbd-hint" aria-hidden="true">
+          <span><kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> Şık seç</span>
+          <span><kbd>←</kbd> <kbd>→</kbd> Sorular arası geç</span>
+          <span><kbd>Enter</kbd> Sonraki soru</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Results View -->
+    <section class="results-view" id="results-view" aria-label="Test sonuçları">
+      <div class="score-panel">
+        <div class="score-top">
+          <div>
+            <h2 class="score-heading" id="result-heading">Test Tamamlandı</h2>
+            <p class="score-subtitle" id="result-subtitle"></p>
+          </div>
+          <div class="score-figure tabular">
+            <span class="score-percent" id="result-percent">0%</span>
+            <span class="score-fraction" id="result-fraction">0 / 20</span>
+          </div>
+        </div>
+
+        <div class="stat-row tabular">
+          <div class="stat-item">
+            <span class="stat-label">Doğru</span>
+            <span class="stat-value is-correct" id="stat-correct">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Yanlış</span>
+            <span class="stat-value is-wrong" id="stat-wrong">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Boş</span>
+            <span class="stat-value" id="stat-blank">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Zayıf Konular</span>
+            <span class="stat-value is-focus" id="stat-weak">0 / 10</span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="btn-retry-all">Tüm Testi Tekrar Çöz</button>
+          <button type="button" class="btn btn-secondary hidden" id="btn-retry-missed">Yanlışları Çalışma Modunda Tekrar Et</button>
+          <button type="button" class="btn btn-ghost" id="btn-switch-other-mode">Diğer Modda Çöz</button>
+        </div>
+      </div>
+
+      <!-- Missed Topics Block -->
+      <div class="section-block">
+        <h3 class="section-title">Yanlış Yaptığınız Konular</h3>
+        <p class="section-lead" id="missed-lead">Tekrar etmeniz gereken başlıklar yanlış sayısına göre sıralandı.</p>
+        <div class="missed-list" id="missed-list"></div>
+      </div>
+
+      <!-- All Topics Breakdown -->
+      <div class="section-block">
+        <h3 class="section-title">Konu Bazlı Performans</h3>
+        <p class="section-lead">Nottaki tüm konulara göre doğru oranınız.</p>
+        <table class="topic-table">
+          <thead>
+            <tr>
+              <th>Konu</th>
+              <th class="tabular">Doğru / Toplam</th>
+              <th class="tabular">Başarı</th>
+              <th class="bar-cell">Dağılım</th>
+            </tr>
+          </thead>
+          <tbody id="topic-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Full Question-by-Question Review -->
+      <div class="section-block">
+        <div class="review-header">
+          <div>
+            <h3 class="section-title">Soru ve Açıklama İncelemesi</h3>
+            <p class="section-lead" style="margin-bottom: 0;">Her sorunun doğru cevabı ve Türkçe açıklaması aşağıda yer alır.</p>
+          </div>
+          <div class="filter-group" role="group" aria-label="Soru filtresi">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Tümü</button>
+            <button type="button" class="filter-btn" data-filter="wrong" aria-pressed="false">Yanlış ve Boş</button>
+            <button type="button" class="filter-btn" data-filter="weak" aria-pressed="false">Zayıf Konular</button>
+          </div>
+        </div>
+        <div class="review-list" id="review-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const LETTERS = ["A", "B", "C", "D"];
+
+      const ALL_QUESTIONS = [
+        {
+          id: 1,
+          topic: "Price Elasticity",
+          weak: true,
+          stem: "The price of a good rises by 10%, and the quantity demanded falls by 20%. Using the price elasticity of demand formula (Ed = %ΔQd / %ΔP), what is Ed?",
+          options: ["−0.5", "−2", "−10", "2"],
+          answer: 1,
+          explanation: "Talebin fiyat esnekliği Ed = %ΔQd / %ΔP formülüyle hesaplanır. Talep edilen miktardaki yüzde değişim (−%20) paya, fiyattaki yüzde değişim (+%10) paydaya yazıldığında Ed = −20 / 10 = −2 olur."
+        },
+        {
+          id: 2,
+          topic: "Demand Curve Shifts",
+          weak: true,
+          stem: "The price of a good itself falls while all other factors stay constant. How does this appear on the demand curve for that good?",
+          options: [
+            "The entire demand curve shifts to the right",
+            "The entire demand curve shifts to the left",
+            "A movement along the existing demand curve",
+            "The demand curve shifts outward only if the number of buyers rises"
+          ],
+          answer: 2,
+          explanation: "Malın kendi fiyatı değiştiğinde talep eğrisi yer değiştirmez; mevcut talep eğrisi üzerinde bir hareket (movement along curve) gerçekleşir. Eğrinin kayması için fiyat dışındaki etkenlerden birinin değişmesi gerekir."
+        },
+        {
+          id: 3,
+          topic: "Opportunity Cost",
+          weak: false,
+          stem: "How is opportunity cost defined in the notes, and which costs does it include?",
+          options: [
+            "Money already paid that cannot be recovered; includes sunk costs only",
+            "The market equilibrium price of a good; includes explicit costs only",
+            "The total revenue lost after a price rise; includes implicit costs only",
+            "The value of the next best alternative given up; includes explicit and implicit costs"
+          ],
+          answer: 3,
+          explanation: "Fırsat maliyeti (opportunity cost), vazgeçilen en iyi ikinci alternatifin değeridir. Hesaba hem açık (explicit) hem de örtük (implicit) maliyetler katılır."
+        },
+        {
+          id: 4,
+          topic: "Price Elasticity",
+          weak: true,
+          stem: "A product has a price elasticity of demand of Ed = −0.6. How is its demand classified?",
+          options: [
+            "Inelastic",
+            "Elastic",
+            "Unit elastic",
+            "Cannot be classified because Ed is negative"
+          ],
+          answer: 0,
+          explanation: "Esneklik sınıflandırmasında Ed değerinin mutlak değeri esas alınır. |−0,6| = 0,6 olduğu ve 0,6 < 1 koşulunu sağladığı için talep esnek değildir (inelastic)."
+        },
+        {
+          id: 5,
+          topic: "Demand Curve Shifts",
+          weak: true,
+          stem: "Tea and coffee are substitutes. If the price of coffee increases (Pcoffee ↑), what happens to the demand for tea?",
+          options: [
+            "Demand for tea increases (Dtea ↑)",
+            "Demand for tea decreases (Dtea ↓)",
+            "There is only a movement along the tea demand curve",
+            "Demand for tea stays unchanged because coffee is a different product"
+          ],
+          answer: 0,
+          explanation: "Çay ve kahve ikame (substitute) mallardır. Kahvenin fiyatı yükseldiğinde tüketiciler çaya yönelir; çayın kendi fiyatı değişmeden çay talebi artar (Dtea ↑) ve talep eğrisi kayar."
+        },
+        {
+          id: 6,
+          topic: "PPF",
+          weak: false,
+          stem: "On a Production Possibilities Frontier (PPF), how are points ON the curve, INSIDE the curve, and OUTSIDE the curve described, respectively?",
+          options: [
+            "Efficient, inefficient, unattainable now",
+            "Inefficient, efficient, unattainable now",
+            "Unattainable now, efficient, inefficient",
+            "Efficient, unattainable now, inefficient"
+          ],
+          answer: 0,
+          explanation: "Üretim olanakları sınırı (PPF) üzerindeki noktalar etkin (efficient), eğrinin içindeki noktalar etkinsiz (inefficient), dışındaki noktalar ise mevcut kaynaklarla şu an ulaşılamaz (unattainable now) durumları gösterir."
+        },
+        {
+          id: 7,
+          topic: "Price Elasticity",
+          weak: true,
+          stem: "When the price of a good decreases by 8%, the quantity demanded increases by 12%. What is Ed, and how is demand classified?",
+          options: [
+            "Ed = −0.67, inelastic",
+            "Ed = 1.5, inelastic",
+            "Ed = −0.67, elastic",
+            "Ed = −1.5, elastic"
+          ],
+          answer: 3,
+          explanation: "Ed = %ΔQd / %ΔP formülünde değerleri yerine koyalım: +%12 / −%8 = −1,5. Mutlak değer |−1,5| = 1,5 olup 1'den büyük olduğu için talep esnektir (elastic)."
+        },
+        {
+          id: 8,
+          topic: "Market Equilibrium",
+          weak: false,
+          stem: "In a market, Qd = 100 − 2P and Qs = 20 + 2P. What are the equilibrium price (P*) and equilibrium quantity (Q*)?",
+          options: [
+            "P* = 15, Q* = 70",
+            "P* = 20, Q* = 60",
+            "P* = 25, Q* = 50",
+            "P* = 30, Q* = 40"
+          ],
+          answer: 1,
+          explanation: "Piyasa dengesinde Qd = Qs eşitliği kurulur: 100 − 2P = 20 + 2P. Buradan 80 = 4P ve P* = 20 bulunur. Bu değer talep denkleminde yerine yazıldığında Q* = 100 − 2(20) = 60 elde edilir."
+        },
+        {
+          id: 9,
+          topic: "Demand Curve Shifts",
+          weak: true,
+          stem: "Printers and ink are complements. If the price of printers increases (Pprinter ↑), what happens to the demand for ink?",
+          options: [
+            "Demand for ink increases (Dink ↑)",
+            "Demand for ink decreases (Dink ↓)",
+            "Demand for ink does not change because the price of ink is constant",
+            "Quantity demanded of ink moves up along the same curve"
+          ],
+          answer: 1,
+          explanation: "Yazıcı ve mürekkep tamamlayıcı (complement) mallardır. Yazıcı fiyatı arttığında daha az yazıcı satın alınır; buna bağlı olarak mürekkep talebi de azalır (Dink ↓) ve mürekkep talep eğrisi kayar."
+        },
+        {
+          id: 10,
+          topic: "Opportunity Cost",
+          weak: false,
+          stem: "A student chooses a summer internship instead of a paid job earning 30,000 TL. Based on the notes, what does the 30,000 TL represent?",
+          options: [
+            "A sunk cost that should be ignored",
+            "A market surplus in the job market",
+            "The opportunity cost of taking the summer internship",
+            "The total revenue of the internship"
+          ],
+          answer: 2,
+          explanation: "Ücretli işten vazgeçilerek yaz stajı seçildiğinde kazanılamayan 30.000 TL, vazgeçilen en iyi alternatifin değeridir; yani staj tercihinin fırsat maliyetini gösterir."
+        },
+        {
+          id: 11,
+          topic: "Price Elasticity",
+          weak: true,
+          stem: "Demand for a good is unit elastic (|Ed| = 1). If its price increases by 15%, how does quantity demanded change?",
+          options: [
+            "Decreases by 1%",
+            "Increases by 15%",
+            "Decreases by 15%",
+            "Decreases by 30%"
+          ],
+          answer: 2,
+          explanation: "Birim esnek (unit elastic) talepte |Ed| = 1 olur; yani miktardaki yüzde değişim fiyattaki yüzde değişime büyüklükçe eşittir. Fiyat %15 arttığında talep yasası gereği talep edilen miktar ters yönde %15 azalır (Ed = −15 / 15 = −1)."
+        },
+        {
+          id: 12,
+          topic: "PPF",
+          weak: false,
+          stem: "What does the slope of the Production Possibilities Frontier (PPF) equal?",
+          options: [
+            "Equilibrium quantity",
+            "Price elasticity of demand",
+            "Total revenue",
+            "Opportunity cost"
+          ],
+          answer: 3,
+          explanation: "PPF eğrisinin eğimi (slope), bir maldan daha fazla üretmek için diğer maldan ne kadar vazgeçilmesi gerektiğini, yani fırsat maliyetini (opportunity cost) verir."
+        },
+        {
+          id: 13,
+          topic: "Demand Curve Shifts",
+          weak: true,
+          stem: "Which of the following causes a shift of the demand curve rather than a movement along it?",
+          options: [
+            "A fall in the price of the good itself",
+            "A rise in the price of the good itself",
+            "A market price temporarily set above P*",
+            "A change in consumer tastes or expectations"
+          ],
+          answer: 3,
+          explanation: "Talep eğrisini kaydıran etkenler gelir, ilişkili malların fiyatları, zevkler (tastes), beklentiler (expectations) ve alıcı sayısıdır. Malın kendi fiyatındaki değişiklikler eğriyi kaydırmaz, eğri üzerinde hareket yaratır."
+        },
+        {
+          id: 14,
+          topic: "Law of Demand",
+          weak: false,
+          stem: "What does the Law of Demand state when other factors are held constant (ceteris paribus)?",
+          options: [
+            "When price rises, quantity demanded rises (P ↑ → Qd ↑)",
+            "When price rises, quantity demanded falls (P ↑ → Qd ↓)",
+            "When price rises, the demand curve shifts to the right",
+            "When price rises, quantity demanded always equals quantity supplied"
+          ],
+          answer: 1,
+          explanation: "Talep yasası, diğer etkenler sabitken (ceteris paribus) bir malın fiyatı arttığında talep edilen miktarın azaldığını (P ↑ → Qd ↓) söyler."
+        },
+        {
+          id: 15,
+          topic: "Price Elasticity",
+          weak: true,
+          stem: "Demand for a product is elastic (|Ed| > 1). According to the notes, what happens to total revenue if the price increases (P ↑)?",
+          options: [
+            "Total revenue decreases",
+            "Total revenue increases",
+            "Total revenue stays constant",
+            "Total revenue only changes if the demand curve shifts"
+          ],
+          answer: 0,
+          explanation: "Talep esnek olduğunda (|Ed| > 1) fiyat artışı toplam geliri düşürür (P ↑ → total revenue ↓). Fiyattaki yükseliş, talep edilen miktarda oransal olarak daha büyük bir düşüş yarattığı için toplam gelir azalır."
+        },
+        {
+          id: 16,
+          topic: "Opportunity Cost",
+          weak: false,
+          stem: "A cost has already been paid and cannot be recovered. What is this cost called, and how should it be treated in decision-making?",
+          options: [
+            "Sunk cost; ignore it",
+            "Implicit cost; add it to opportunity cost",
+            "Explicit cost; subtract it from total revenue",
+            "Substitute cost; shift the demand curve"
+          ],
+          answer: 0,
+          explanation: "Önceden ödenmiş ve geri alınamayan maliyetlere batık maliyet (sunk cost) denir. Karar alırken batık maliyetler göz ardı edilmelidir."
+        },
+        {
+          id: 17,
+          topic: "Demand Curve Shifts",
+          weak: true,
+          stem: "Which of the following is NOT one of the factors that shift the demand curve?",
+          options: [
+            "Income",
+            "Number of buyers",
+            "Price of the good itself",
+            "Prices of related goods"
+          ],
+          answer: 2,
+          explanation: "Gelir, alıcı sayısı ve ilişkili malların fiyatları talep eğrisini kaydıran etkenlerdir. Malın kendi fiyatı ise talep eğrisini kaydırmaz; yalnızca mevcut eğri üzerinde hareket oluşturur."
+        },
+        {
+          id: 18,
+          topic: "PPF",
+          weak: false,
+          stem: "According to the notes, what causes the Production Possibilities Frontier (PPF) to shift outward?",
+          options: [
+            "Moving from an inefficient point inside the curve to a point on the curve",
+            "A rise in the price of a substitute good",
+            "More resources or better technology",
+            "Ignoring sunk costs in daily decisions"
+          ],
+          answer: 2,
+          explanation: "PPF eğrisi mevcut kaynaklarla iki maldan üretilebilecek azami bileşimleri gösterir. Eğrinin dışa kayması (üretim sınırının genişlemesi) daha fazla kaynak (more resources) veya daha iyi teknoloji (better technology) ile gerçekleşir."
+        },
+        {
+          id: 19,
+          topic: "Market Equilibrium",
+          weak: false,
+          stem: "Suppose market demand is Qd = 80 − 3P and market supply is Qs = 20 + 2P. What are the equilibrium price (P*) and equilibrium quantity (Q*)?",
+          options: [
+            "P* = 10, Q* = 50",
+            "P* = 15, Q* = 35",
+            "P* = 20, Q* = 20",
+            "P* = 12, Q* = 44"
+          ],
+          answer: 3,
+          explanation: "Denge koşulu Qd = Qs olduğundan 80 − 3P = 20 + 2P eşitliği yazılır. Buradan 60 = 5P ve P* = 12 bulunur. Bu fiyat denklemde yerine konulduğunda Q* = 80 − 3(12) = 44 (veya 20 + 2(12) = 44) çıkar."
+        },
+        {
+          id: 20,
+          topic: "Market Equilibrium",
+          weak: false,
+          stem: "In a market with equilibrium price P* = 20, what happens if the price is 25, and what happens if the price is 15?",
+          options: [
+            "Price 25 creates a shortage; price 15 creates a surplus",
+            "Price 25 creates a surplus; price 15 creates a shortage",
+            "Both prices keep the market at equilibrium (Qd = Qs)",
+            "Price 25 makes demand elastic; price 15 makes demand inelastic"
+          ],
+          answer: 1,
+          explanation: "Denge fiyatının (P* = 20) üzerindeki bir fiyatta (25) arz fazlası (surplus), denge fiyatının altındaki bir fiyatta (15) ise talep fazlası / kıtlık (shortage) ortaya çıkar."
+        }
+      ];
+
+      const ICONS = {
+        check: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>',
+        cross: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>',
+        target: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></svg>'
+      };
+
+      const state = {
+        mode: "study", // "study" | "exam"
+        questions: ALL_QUESTIONS.slice(),
+        isSubsetRetry: false,
+        currentIndex: 0,
+        answers: {}, // questionId -> chosen option index
+        finished: false,
+        reviewFilter: "all",
+        pendingMode: null
+      };
+
+      // DOM elements
+      const el = {
+        metaCount: document.getElementById("meta-count"),
+        btnModeStudy: document.getElementById("btn-mode-study"),
+        btnModeExam: document.getElementById("btn-mode-exam"),
+        modeConfirm: document.getElementById("mode-confirm"),
+        modeConfirmText: document.getElementById("mode-confirm-text"),
+        btnConfirmSwitch: document.getElementById("btn-confirm-switch"),
+        btnCancelSwitch: document.getElementById("btn-cancel-switch"),
+        quizView: document.getElementById("quiz-view"),
+        resultsView: document.getElementById("results-view"),
+        modeDescText: document.getElementById("mode-desc-text"),
+        progressText: document.getElementById("progress-text"),
+        progressFill: document.getElementById("progress-fill"),
+        navGrid: document.getElementById("nav-grid"),
+        qCounter: document.getElementById("q-counter"),
+        qTags: document.getElementById("q-tags"),
+        qStem: document.getElementById("q-stem"),
+        qOptions: document.getElementById("q-options"),
+        explanationBox: document.getElementById("explanation-box"),
+        explanationHead: document.getElementById("explanation-head"),
+        explanationBody: document.getElementById("explanation-body"),
+        finishWarning: document.getElementById("finish-warning"),
+        finishWarningText: document.getElementById("finish-warning-text"),
+        btnForceFinish: document.getElementById("btn-force-finish"),
+        btnDismissFinish: document.getElementById("btn-dismiss-finish"),
+        btnPrev: document.getElementById("btn-prev"),
+        btnNext: document.getElementById("btn-next"),
+        btnResetInline: document.getElementById("btn-reset-inline"),
+        btnFinish: document.getElementById("btn-finish"),
+        resultHeading: document.getElementById("result-heading"),
+        resultSubtitle: document.getElementById("result-subtitle"),
+        resultPercent: document.getElementById("result-percent"),
+        resultFraction: document.getElementById("result-fraction"),
+        statCorrect: document.getElementById("stat-correct"),
+        statWrong: document.getElementById("stat-wrong"),
+        statBlank: document.getElementById("stat-blank"),
+        statWeak: document.getElementById("stat-weak"),
+        btnRetryAll: document.getElementById("btn-retry-all"),
+        btnRetryMissed: document.getElementById("btn-retry-missed"),
+        btnSwitchOtherMode: document.getElementById("btn-switch-other-mode"),
+        missedLead: document.getElementById("missed-lead"),
+        missedList: document.getElementById("missed-list"),
+        topicTbody: document.getElementById("topic-tbody"),
+        reviewList: document.getElementById("review-list"),
+        filterButtons: Array.from(document.querySelectorAll(".filter-btn"))
+      };
+
+      function answeredCount() {
+        return state.questions.reduce(function (acc, q) {
+          return acc + (state.answers[q.id] !== undefined ? 1 : 0);
+        }, 0);
+      }
+
+      function setModeUI() {
+        const isStudy = state.mode === "study";
+        el.btnModeStudy.setAttribute("aria-pressed", String(isStudy));
+        el.btnModeExam.setAttribute("aria-pressed", String(!isStudy));
+        el.modeDescText.textContent = isStudy
+          ? "Çalışma Modu: Şıkkı tıkladığınız anda doğru cevap ve Türkçe açıklama görünür."
+          : "Sınav Modu: Soruları kesintisiz çözün; doğru cevaplar, puan ve Türkçe açıklamalar en sonda açılır.";
+        el.metaCount.textContent = state.isSubsetRetry
+          ? state.questions.length + " soru (yanlış tekrarı)"
+          : "20 soru";
+      }
+
+      function renderNavGrid() {
+        el.navGrid.innerHTML = "";
+        state.questions.forEach(function (q, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "nav-pill tabular";
+          btn.textContent = String(idx + 1);
+          btn.setAttribute("aria-label", "Soru " + (idx + 1) + ": " + q.topic);
+
+          if (q.weak) btn.classList.add("is-weak");
+          if (idx === state.currentIndex) btn.classList.add("is-current");
+
+          const chosen = state.answers[q.id];
+          if (chosen !== undefined) {
+            if (state.mode === "study") {
+              btn.classList.add(chosen === q.answer ? "is-correct" : "is-wrong");
+            } else {
+              btn.classList.add("is-answered");
+            }
+          }
+
+          btn.addEventListener("click", function () {
+            state.currentIndex = idx;
+            hideFinishWarning();
+            renderQuiz();
+          });
+
+          el.navGrid.appendChild(btn);
+        });
+      }
+
+      function renderQuestion() {
+        const q = state.questions[state.currentIndex];
+        const total = state.questions.length;
+        const chosen = state.answers[q.id];
+        const revealed = state.mode === "study" && chosen !== undefined;
+
+        el.qCounter.textContent = "Soru " + (state.currentIndex + 1) + " / " + total;
+
+        el.qTags.innerHTML = "";
+        const topicTag = document.createElement("span");
+        topicTag.className = "tag";
+        topicTag.textContent = q.topic;
+        el.qTags.appendChild(topicTag);
+
+        if (q.weak) {
+          const weakTag = document.createElement("span");
+          weakTag.className = "tag tag-focus";
+          weakTag.innerHTML = ICONS.target + "<span>Zayıf Konu</span>";
+          el.qTags.appendChild(weakTag);
+        }
+
+        el.qStem.textContent = q.stem;
+
+        el.qOptions.innerHTML = "";
+        q.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", String(chosen === optIdx));
+
+          let statusSvg = "";
+          if (revealed) {
+            btn.disabled = true;
+            if (optIdx === q.answer) {
+              btn.classList.add("is-correct");
+              statusSvg = '<span class="option-status" style="color: var(--correct);">' + ICONS.check + "</span>";
+            } else if (optIdx === chosen) {
+              btn.classList.add("is-wrong");
+              statusSvg = '<span class="option-status" style="color: var(--wrong);">' + ICONS.cross + "</span>";
+            } else {
+              btn.classList.add("is-muted");
+            }
+          } else if (chosen === optIdx) {
+            btn.classList.add("is-selected");
+          }
+
+          btn.innerHTML =
+            '<span class="option-letter">' + LETTERS[optIdx] + "</span>" +
+            '<span class="option-text"></span>' +
+            statusSvg;
+          btn.querySelector(".option-text").textContent = optText;
+
+          btn.addEventListener("click", function () {
+            selectOption(optIdx);
+          });
+
+          el.qOptions.appendChild(btn);
+        });
+
+        // Study mode immediate explanation
+        if (revealed) {
+          const isCorrect = chosen === q.answer;
+          el.explanationBox.className = "explanation-box " + (isCorrect ? "is-correct" : "is-wrong");
+          el.explanationHead.innerHTML = isCorrect
+            ? ICONS.check + "<span>Doğru cevap (" + LETTERS[q.answer] + ")</span>"
+            : ICONS.cross + "<span>Yanlış. Doğru cevap: " + LETTERS[q.answer] + "</span>";
+          el.explanationBody.textContent = q.explanation;
+        } else {
+          el.explanationBox.className = "explanation-box hidden";
+        }
+
+        // Progress bar
+        const done = answeredCount();
+        el.progressText.textContent = done + " / " + total + " yanıtlandı";
+        el.progressFill.style.width = ((done / total) * 100).toFixed(1) + "%";
+
+        // Navigation buttons
+        el.btnPrev.disabled = state.currentIndex === 0;
+        const isLast = state.currentIndex === total - 1;
+        el.btnNext.classList.toggle("hidden", isLast);
+
+        if (isLast) {
+          el.btnFinish.classList.remove("btn-secondary");
+          el.btnFinish.classList.add("btn-primary");
+        } else {
+          el.btnFinish.classList.remove("btn-primary");
+          el.btnFinish.classList.add("btn-secondary");
+        }
+      }
+
+      function renderQuiz() {
+        setModeUI();
+        renderNavGrid();
+        renderQuestion();
+      }
+
+      function selectOption(optIdx) {
+        const q = state.questions[state.currentIndex];
+        if (state.mode === "study" && state.answers[q.id] !== undefined) {
+          return;
+        }
+        state.answers[q.id] = optIdx;
+        hideFinishWarning();
+        renderQuiz();
+      }
+
+      function hideFinishWarning() {
+        el.finishWarning.classList.remove("visible");
+      }
+
+      function tryFinish() {
+        const unanswered = state.questions.length - answeredCount();
+        if (unanswered > 0) {
+          el.finishWarningText.textContent =
+            unanswered + " soru henüz yanıtlanmadı. Yine de testi bitirip sonuçları görmek istiyor musunuz?";
+          el.finishWarning.classList.add("visible");
+          return;
+        }
+        finishTest();
+      }
+
+      function finishTest() {
+        state.finished = true;
+        hideFinishWarning();
+        el.modeConfirm.classList.remove("visible");
+        el.quizView.classList.add("hidden");
+        el.resultsView.classList.add("visible");
+        renderResults();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderResults() {
+        const total = state.questions.length;
+        let correct = 0;
+        let wrong = 0;
+        let blank = 0;
+        let weakTotal = 0;
+        let weakCorrect = 0;
+
+        const topicStats = {};
+        const missedQuestions = [];
+
+        state.questions.forEach(function (q, idx) {
+          if (!topicStats[q.topic]) {
+            topicStats[q.topic] = {
+              topic: q.topic,
+              weak: q.weak,
+              total: 0,
+              correct: 0,
+              wrong: 0,
+              blank: 0,
+              missedNums: []
+            };
+          }
+          const t = topicStats[q.topic];
+          t.total += 1;
+          if (q.weak) weakTotal += 1;
+
+          const chosen = state.answers[q.id];
+          if (chosen === undefined) {
+            blank += 1;
+            t.blank += 1;
+            t.missedNums.push({ num: idx + 1, id: q.id });
+            missedQuestions.push(q);
+          } else if (chosen === q.answer) {
+            correct += 1;
+            t.correct += 1;
+            if (q.weak) weakCorrect += 1;
+          } else {
+            wrong += 1;
+            t.wrong += 1;
+            t.missedNums.push({ num: idx + 1, id: q.id });
+            missedQuestions.push(q);
+          }
+        });
+
+        const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+        el.resultPercent.textContent = "%" + pct;
+        el.resultFraction.textContent = correct + " / " + total;
+        el.statCorrect.textContent = String(correct);
+        el.statWrong.textContent = String(wrong);
+        el.statBlank.textContent = String(blank);
+        el.statWeak.textContent = weakTotal > 0 ? weakCorrect + " / " + weakTotal : "0 / 0";
+
+        const modeName = state.mode === "study" ? "Çalışma Modu" : "Sınav Modu";
+        if (pct === 100) {
+          el.resultHeading.textContent = "Eksiksiz Tamamladınız";
+          el.resultSubtitle.textContent = modeName + " sonucu: Tüm soruları doğru yanıtladınız.";
+        } else if (pct >= 80) {
+          el.resultHeading.textContent = "Güçlü Performans";
+          el.resultSubtitle.textContent = modeName + " sonucu: Konulara genel olarak hakimsiniz; kaçırdığınız başlıklar aşağıda.";
+        } else if (pct >= 60) {
+          el.resultHeading.textContent = "İyi Başlangıç";
+          el.resultSubtitle.textContent = modeName + " sonucu: Yanlış yaptığınız konulara kısa bir tekrar iyi gelecektir.";
+        } else {
+          el.resultHeading.textContent = "Tekrar Gerekiyor";
+          el.resultSubtitle.textContent = modeName + " sonucu: Aşağıdaki konu dağılımı ve Türkçe açıklamalarla eksikleri kapatabilirsiniz.";
+        }
+
+        // Retry missed button
+        if (missedQuestions.length > 0) {
+          el.btnRetryMissed.classList.remove("hidden");
+          el.btnRetryMissed.textContent =
+            "Yanlışları Çalışma Modunda Tekrar Et (" + missedQuestions.length + ")";
+        } else {
+          el.btnRetryMissed.classList.add("hidden");
+        }
+
+        el.btnSwitchOtherMode.textContent =
+          state.mode === "study" ? "Sınav Moduna Geç" : "Çalışma Moduna Geç";
+
+        // Missed Topics Section
+        const missedTopics = Object.values(topicStats)
+          .filter(function (t) { return t.missedNums.length > 0; })
+          .sort(function (a, b) {
+            if (b.missedNums.length !== a.missedNums.length) {
+              return b.missedNums.length - a.missedNums.length;
+            }
+            return Number(b.weak) - Number(a.weak);
+          });
+
+        el.missedList.innerHTML = "";
+        if (missedTopics.length === 0) {
+          el.missedLead.textContent = "Hiçbir konuda yanlışınız veya boş sorunuz bulunmuyor.";
+          const clearDiv = document.createElement("div");
+          clearDiv.className = "all-clear";
+          clearDiv.innerHTML = ICONS.check + "<span>Tüm konularda %100 doğru oranına ulaştınız.</span>";
+          el.missedList.appendChild(clearDiv);
+        } else {
+          el.missedLead.textContent =
+            "Aşağıdaki " + missedTopics.length + " konuda yanlış veya boş yanıtınız var. Soru numarasına tıklayıp açıklamasına inebilirsiniz.";
+          missedTopics.forEach(function (t) {
+            const item = document.createElement("div");
+            item.className = "missed-item";
+
+            const left = document.createElement("div");
+            const title = document.createElement("div");
+            title.className = "missed-topic-name";
+            title.textContent = t.topic;
+
+            if (t.weak) {
+              const badge = document.createElement("span");
+              badge.className = "tag tag-focus";
+              badge.textContent = "Zayıf Konu";
+              title.appendChild(badge);
+            }
+
+            const meta = document.createElement("div");
+            meta.className = "missed-meta tabular";
+            const parts = [];
+            if (t.wrong > 0) parts.push(t.wrong + " yanlış");
+            if (t.blank > 0) parts.push(t.blank + " boş");
+            meta.textContent = parts.join(", ") + " (" + t.total + " soruda)";
+
+            left.appendChild(title);
+            left.appendChild(meta);
+
+            const links = document.createElement("div");
+            links.className = "missed-q-links";
+            t.missedNums.forEach(function (m) {
+              const jBtn = document.createElement("button");
+              jBtn.type = "button";
+              jBtn.className = "q-jump-btn tabular";
+              jBtn.textContent = "Soru " + m.num;
+              jBtn.addEventListener("click", function () {
+                setReviewFilter("all");
+                const target = document.getElementById("review-q-" + m.id);
+                if (target) {
+                  target.scrollIntoView({ behavior: "smooth", block: "center" });
+                }
+              });
+              links.appendChild(jBtn);
+            });
+
+            item.appendChild(left);
+            item.appendChild(links);
+            el.missedList.appendChild(item);
+          });
+        }
+
+        // Topic Performance Table
+        const topicOrder = [
+          "Price Elasticity",
+          "Demand Curve Shifts",
+          "Opportunity Cost",
+          "PPF",
+          "Market Equilibrium",
+          "Law of Demand"
+        ];
+        el.topicTbody.innerHTML = "";
+        topicOrder.forEach(function (topicName) {
+          const t = topicStats[topicName];
+          if (!t) return;
+          const acc = Math.round((t.correct / t.total) * 100);
+          const tr = document.createElement("tr");
+
+          const tdTopic = document.createElement("td");
+          tdTopic.style.fontWeight = "600";
+          tdTopic.textContent = t.topic + " ";
+          if (t.weak) {
+            const badge = document.createElement("span");
+            badge.className = "tag tag-focus";
+            badge.style.marginLeft = "6px";
+            badge.textContent = "Zayıf Konu";
+            tdTopic.appendChild(badge);
+          }
+
+          const tdRatio = document.createElement("td");
+          tdRatio.className = "tabular";
+          tdRatio.textContent = t.correct + " / " + t.total;
+
+          const tdPct = document.createElement("td");
+          tdPct.className = "tabular";
+          tdPct.style.fontWeight = "600";
+          tdPct.textContent = "%" + acc;
+
+          const tdBar = document.createElement("td");
+          tdBar.className = "bar-cell";
+          const fillClass = acc === 100 ? "is-perfect" : (acc < 60 ? "is-low" : "");
+          tdBar.innerHTML =
+            '<div class="mini-track"><div class="mini-fill ' + fillClass + '" style="width:' + acc + '%"></div></div>';
+
+          tr.appendChild(tdTopic);
+          tr.appendChild(tdRatio);
+          tr.appendChild(tdPct);
+          tr.appendChild(tdBar);
+          el.topicTbody.appendChild(tr);
+        });
+
+        setReviewFilter("all");
+      }
+
+      function setReviewFilter(filterName) {
+        state.reviewFilter = filterName;
+        el.filterButtons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.filter === filterName));
+        });
+        renderReviewList();
+      }
+
+      function renderReviewList() {
+        el.reviewList.innerHTML = "";
+        const filtered = state.questions.filter(function (q) {
+          const chosen = state.answers[q.id];
+          const isCorrect = chosen === q.answer;
+          if (state.reviewFilter === "wrong") return !isCorrect;
+          if (state.reviewFilter === "weak") return q.weak;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "section-lead";
+          empty.style.margin = "8px 0 0";
+          empty.textContent = "Bu filtreye uyan soru bulunmuyor.";
+          el.reviewList.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach(function (q) {
+          const origIdx = state.questions.indexOf(q);
+          const chosen = state.answers[q.id];
+          const isBlank = chosen === undefined;
+          const isCorrect = !isBlank && chosen === q.answer;
+
+          const row = document.createElement("div");
+          row.className = "review-row";
+          row.id = "review-q-" + q.id;
+
+          const head = document.createElement("div");
+          head.className = "review-row-head";
+
+          const tagsWrap = document.createElement("div");
+          tagsWrap.className = "tags";
+
+          const numTag = document.createElement("span");
+          numTag.className = "q-counter tabular";
+          numTag.textContent = "Soru " + (origIdx + 1);
+          tagsWrap.appendChild(numTag);
+
+          const topicTag = document.createElement("span");
+          topicTag.className = "tag";
+          topicTag.textContent = q.topic;
+          tagsWrap.appendChild(topicTag);
+
+          if (q.weak) {
+            const weakTag = document.createElement("span");
+            weakTag.className = "tag tag-focus";
+            weakTag.textContent = "Zayıf Konu";
+            tagsWrap.appendChild(weakTag);
+          }
+
+          const statusPill = document.createElement("span");
+          if (isCorrect) {
+            statusPill.className = "review-status is-correct";
+            statusPill.innerHTML = ICONS.check + "<span>Doğru</span>";
+          } else if (isBlank) {
+            statusPill.className = "review-status is-blank";
+            statusPill.textContent = "Boş bırakıldı";
+          } else {
+            statusPill.className = "review-status is-wrong";
+            statusPill.innerHTML = ICONS.cross + "<span>Yanlış</span>";
+          }
+
+          head.appendChild(tagsWrap);
+          head.appendChild(statusPill);
+
+          const stem = document.createElement("p");
+          stem.className = "review-stem";
+          stem.textContent = q.stem;
+
+          const answersDiv = document.createElement("div");
+          answersDiv.className = "review-answers";
+
+          const yourLine = document.createElement("div");
+          yourLine.className = "review-ans-line";
+          const yourLabel = document.createElement("span");
+          yourLabel.className = "review-ans-label";
+          yourLabel.textContent = "Sizin cevabınız:";
+          const yourVal = document.createElement("span");
+          yourVal.className = "review-ans-val " + (isCorrect ? "is-correct" : (isBlank ? "" : "is-wrong"));
+          yourVal.textContent = isBlank ? "Yanıtlanmadı" : LETTERS[chosen] + ") " + q.options[chosen];
+          yourLine.appendChild(yourLabel);
+          yourLine.appendChild(yourVal);
+          answersDiv.appendChild(yourLine);
+
+          if (!isCorrect) {
+            const rightLine = document.createElement("div");
+            rightLine.className = "review-ans-line";
+            const rightLabel = document.createElement("span");
+            rightLabel.className = "review-ans-label";
+            rightLabel.textContent = "Doğru cevap:";
+            const rightVal = document.createElement("span");
+            rightVal.className = "review-ans-val is-correct";
+            rightVal.textContent = LETTERS[q.answer] + ") " + q.options[q.answer];
+            rightLine.appendChild(rightLabel);
+            rightLine.appendChild(rightVal);
+            answersDiv.appendChild(rightLine);
+          }
+
+          const expl = document.createElement("p");
+          expl.className = "review-explanation";
+          const explStrong = document.createElement("strong");
+          explStrong.textContent = "Açıklama: ";
+          expl.appendChild(explStrong);
+          expl.appendChild(document.createTextNode(q.explanation));
+
+          row.appendChild(head);
+          row.appendChild(stem);
+          row.appendChild(answersDiv);
+          row.appendChild(expl);
+          el.reviewList.appendChild(row);
+        });
+      }
+
+      function startFresh(mode, questionSubset, isSubset) {
+        state.mode = mode;
+        state.questions = questionSubset ? questionSubset.slice() : ALL_QUESTIONS.slice();
+        state.isSubsetRetry = Boolean(isSubset);
+        state.currentIndex = 0;
+        state.answers = {};
+        state.finished = false;
+        state.pendingMode = null;
+
+        el.modeConfirm.classList.remove("visible");
+        hideFinishWarning();
+        el.resultsView.classList.remove("visible");
+        el.quizView.classList.remove("hidden");
+        renderQuiz();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function requestModeSwitch(targetMode) {
+        if (targetMode === state.mode && !state.finished) return;
+        if (state.finished || answeredCount() === 0) {
+          startFresh(targetMode, ALL_QUESTIONS, false);
+          return;
+        }
+        state.pendingMode = targetMode;
+        const label = targetMode === "study" ? "Çalışma Modu" : "Sınav Modu";
+        el.modeConfirmText.textContent =
+          label + " seçildiğinde mevcut yanıtlarınız sıfırlanır. Devam edilsin mi?";
+        el.modeConfirm.classList.add("visible");
+      }
+
+      // Event bindings
+      el.btnModeStudy.addEventListener("click", function () {
+        requestModeSwitch("study");
+      });
+
+      el.btnModeExam.addEventListener("click", function () {
+        requestModeSwitch("exam");
+      });
+
+      el.btnConfirmSwitch.addEventListener("click", function () {
+        if (state.pendingMode) {
+          startFresh(state.pendingMode, ALL_QUESTIONS, false);
+        }
+      });
+
+      el.btnCancelSwitch.addEventListener("click", function () {
+        state.pendingMode = null;
+        el.modeConfirm.classList.remove("visible");
+      });
+
+      el.btnPrev.addEventListener("click", function () {
+        if (state.currentIndex > 0) {
+          state.currentIndex -= 1;
+          hideFinishWarning();
+          renderQuiz();
+        }
+      });
+
+      el.btnNext.addEventListener("click", function () {
+        if (state.currentIndex < state.questions.length - 1) {
+          state.currentIndex += 1;
+          hideFinishWarning();
+          renderQuiz();
+        }
+      });
+
+      el.btnFinish.addEventListener("click", tryFinish);
+      el.btnForceFinish.addEventListener("click", finishTest);
+      el.btnDismissFinish.addEventListener("click", hideFinishWarning);
+
+      el.btnResetInline.addEventListener("click", function () {
+        startFresh(state.mode, ALL_QUESTIONS, false);
+      });
+
+      el.btnRetryAll.addEventListener("click", function () {
+        startFresh(state.mode, ALL_QUESTIONS, false);
+      });
+
+      el.btnRetryMissed.addEventListener("click", function () {
+        const missed = state.questions.filter(function (q) {
+          return state.answers[q.id] !== q.answer;
+        });
+        if (missed.length > 0) {
+          startFresh("study", missed, true);
+        }
+      });
+
+      el.btnSwitchOtherMode.addEventListener("click", function () {
+        const nextMode = state.mode === "study" ? "exam" : "study";
+        startFresh(nextMode, ALL_QUESTIONS, false);
+      });
+
+      el.filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setReviewFilter(btn.dataset.filter);
+        });
+      });
+
+      // Keyboard shortcuts for desktop flow
+      document.addEventListener("keydown", function (e) {
+        if (state.finished) return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+        const key = e.key.toLowerCase();
+        const optMap = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+        if (Object.prototype.hasOwnProperty.call(optMap, key)) {
+          e.preventDefault();
+          selectOption(optMap[key]);
+          return;
+        }
+        if (e.key === "ArrowLeft" && state.currentIndex > 0) {
+          e.preventDefault();
+          state.currentIndex -= 1;
+          hideFinishWarning();
+          renderQuiz();
+        } else if (e.key === "ArrowRight" && state.currentIndex < state.questions.length - 1) {
+          e.preventDefault();
+          state.currentIndex += 1;
+          hideFinishWarning();
+          renderQuiz();
+        } else if (e.key === "Enter" && document.activeElement.tagName !== "BUTTON") {
+          if (state.currentIndex < state.questions.length - 1) {
+            e.preventDefault();
+            state.currentIndex += 1;
+            hideFinishWarning();
+            renderQuiz();
+          }
+        }
+      });
+
+      // Initial render
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sınava 4 yapay zekâ aracıyla çalış</title>
+<meta name="description" content="Slayttan nota, nottan deneme testine: dört araç, kurulumları ve hazır istekler.">
+<meta name="theme-color" content="#782328">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://keremozdemir12.github.io/sinav-araclari/">
+<link rel="icon" type="image/png" sizes="96x96" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/YoungSerif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/rehber.css">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://keremozdemir12.github.io/sinav-araclari/">
+<meta property="og:title" content="Sınava 4 yapay zekâ aracıyla çalış">
+<meta property="og:description" content="Dört araç ve hazır istekler. Kerem Özdemir">
+<!-- og --><meta property="og:image" content="https://keremozdemir12.github.io/img/og/sinav-araclari.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sınava 4 yapay zekâ aracıyla çalış">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image"><!-- /og -->
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <nav aria-label="Site"><a class="ad" href="/">Kerem Özdemir</a><a href="/#rehber-sinav-araclari"><span aria-hidden="true">←</span> Rehberlere dön</a></nav>
+    <span class="key">SINAV</span>
+    <h1>Sınava 4 yapay zekâ aracıyla çalış</h1>
+    <p>Düz not okuyarak çalışamıyorum, soru çözmem gerekiyor. Slaytı önce nota, notu da teste çeviriyorum. Kullandığım dört araç ve onlara yazabileceğin istekler sırayla burada.</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="tool">
+    <h2><span class="n">1</span>MarkItDown: slaytı metne çevir</h2>
+    <p>Microsoft’un ücretsiz aracı. PowerPoint dosyasındaki yazıları düz metne döküyor. Kurulumu bir kez yapıyorsun.</p>
+    <p>Mac’te Terminal’i, Windows’ta PowerShell’i aç ve sistemine uyan satırı çalıştır:</p>
+    <div class="code">curl -LsSf https://astral.sh/uv/install.sh | sh</div>
+    <div class="btns"><button class="btn ghost" type="button" data-copy="curl -LsSf https://astral.sh/uv/install.sh | sh">Mac: 1. satırı kopyala</button></div>
+    <div class="code">winget install --id=astral-sh.uv <span style="white-space:nowrap">-e</span></div>
+    <div class="btns"><button class="btn ghost" type="button" data-copy="winget install --id=astral-sh.uv -e">Windows: 1. satırı kopyala</button></div>
+    <p>Pencereyi kapatıp yeniden aç. İkinci satır iki sistemde de aynı:</p>
+    <div class="code">uv tool install --python 3.13 "markitdown[all]"</div>
+    <div class="btns"><button class="btn ghost" type="button" data-copy="uv tool install --python 3.13 &quot;markitdown[all]&quot;">2. satırı kopyala</button></div>
+    <p>Artık her slayt için tek satır yeter. <b>ders.pptx</b> yerine kendi dosyanın adını yaz:</p>
+    <div class="code">markitdown ders.pptx -o ders.md</div>
+    <div class="btns"><button class="btn" type="button" data-copy="markitdown ders.pptx -o ders.md">Komutu kopyala</button></div>
+    <div class="where">Terminalle uğraşmak istemiyorsan bu adımı atla, slayt dosyasını 2. adımda doğrudan Claude’a yükle.</div>
+  </section>
+  <section class="tool">
+    <h2><span class="n">2</span>Claude: notu çıkart</h2>
+    <p><a href="https://claude.ai">claude.ai</a> adresinde yeni bir sohbet aç. <b>ders.md</b> dosyasını aç (Mac’te TextEdit, Windows’ta Not Defteri), metni kopyalayıp isteğin altına yapıştır.</p>
+    <div class="try" style="white-space:pre-line"><b>Hazır istek</b>Aşağıda bir dersin slaytlarının metni var. Bana bu dersin çalışma notunu çıkar.
+- Türkçe yaz, terimleri İngilizce bırak ve ilk geçtiği yerde kısaca açıkla.
+- Hiçbir detayı atlama: tanımlar, maddeler, örnekler ve formüller notta olsun.
+- Slayt sırasına değil konuya göre düzenle, tekrar edenleri birleştir.
+- Slaytta olmayan bir şey eklersen yanına "ek bilgi" yaz.
+- Anlamadığın ya da eksik görünen yerleri en sonda listele.
+
+[slayt metnini buraya yapıştır]</div>
+    <div class="btns"><button class="btn" type="button" data-copy="Aşağıda bir dersin slaytlarının metni var. Bana bu dersin çalışma notunu çıkar.
+- Türkçe yaz, terimleri İngilizce bırak ve ilk geçtiği yerde kısaca açıkla.
+- Hiçbir detayı atlama: tanımlar, maddeler, örnekler ve formüller notta olsun.
+- Slayt sırasına değil konuya göre düzenle, tekrar edenleri birleştir.
+- Slaytta olmayan bir şey eklersen yanına &quot;ek bilgi&quot; yaz.
+- Anlamadığın ya da eksik görünen yerleri en sonda listele.
+
+[slayt metnini buraya yapıştır]">İsteği kopyala</button></div>
+    <div class="cift">
+      <div><b>Slaytta yazan</b>Shift of curve: income, prices of related goods, tastes, expectations, number of buyers</div>
+      <div><b>Nota dönüşmüş hali</b><b style="margin-top:4px">Eğrinin kayması (shift of the curve)</b>Gelir, ilişkili malların fiyatları, zevkler (tastes), beklentiler (expectations) ya da alıcı sayısı değişince olur. Malın kendi fiyatı değişirse eğri kaymaz, eğri üzerinde hareket edilir.</div>
+    </div>
+    <p>Notun sonundaki eksikler listesini atlama. Hocana ya da arkadaşına soracağın yerler orada. Şema ve grafikler için <a href="/slayttan-not/">slayttan not rehberine</a> bak.</p>
+  </section>
+  <section class="tool">
+    <h2><span class="n">3</span>Codex: soru çöz</h2>
+    <p>Codex, <a href="https://chatgpt.com/download/">ChatGPT’nin bilgisayar uygulamasının</a> içinde. Uygulamayı kurup hesabınla gir, soldan Codex’i seç ve şunu yaz:</p>
+    <div class="try" style="white-space:pre-line"><b>Hazır istek</b>Aşağıda sınav notum var. Beni bu nottan çalıştır.
+- Soruları test şeklinde ve teker teker sor. Şıkları alt alta yaz.
+- Ben cevap verene kadar doğru cevabı söyleme.
+- Doğru da yapsam yanlış da yapsam cevabı Türkçe açıkla. Diğer şıkların neden yanlış olduğunu da yaz.
+- Notta olmayan bir şeyi sorma.
+- 10 soru bitince yanlış yaptığım konuları listele.
+İlk soruyla başla.
+
+[notunu buraya yapıştır]</div>
+    <div class="btns"><button class="btn" type="button" data-copy="Aşağıda sınav notum var. Beni bu nottan çalıştır.
+- Soruları test şeklinde ve teker teker sor. Şıkları alt alta yaz.
+- Ben cevap verene kadar doğru cevabı söyleme.
+- Doğru da yapsam yanlış da yapsam cevabı Türkçe açıkla. Diğer şıkların neden yanlış olduğunu da yaz.
+- Notta olmayan bir şeyi sorma.
+- 10 soru bitince yanlış yaptığım konuları listele.
+İlk soruyla başla.
+
+[notunu buraya yapıştır]">İsteği kopyala</button></div>
+    <div class="cift">
+      <div><b>Böyle sormalı (dört şıktan ikisi)</b>Fırsat maliyeti (opportunity cost) aşağıdakilerden hangisini ifade eder?<br>A) Vazgeçilen en iyi alternatifin değeri<br>B) Daha önce ödenmiş ve geri alınamayan maliyet</div>
+      <div><b>“B” deyince</b>Yanlış. Doğru cevap A. B şıkkı fırsat maliyeti değil, batık maliyet (sunk cost).</div>
+    </div>
+    <p>Bir açıklamayı anlamazsan sıradaki soruya geçme, “bu kavramı biraz aç” yaz. Bitince verdiği konu listesini sakla, 4. adımda lazım olacak.</p>
+    <div class="where">Ücretsiz planda Codex herkese aynı anda açılmıyor. Sende görünmüyorsa aynı isteği normal ChatGPT sohbetine yaz.</div>
+  </section>
+  <section class="tool">
+    <h2><span class="n">4</span>Antigravity: deneme testi yaptır</h2>
+    <p>Google’ın uygulaması, senin için dosya hazırlayabiliyor. <a href="https://antigravity.google/download">Buradan indir</a> (Mac ve Windows), Google hesabınla gir. Ücretsiz planın haftalık bir kullanım sınırı var.</p>
+    <p>Köşeli parantezin yerine 3. adımda yanlış yaptığın konuları yaz:</p>
+    <div class="try" style="white-space:pre-line"><b>Hazır istek</b>Aşağıda sınav notum var. Bu nottan tarayıcıda açılan, tıklayarak çözebileceğim bir deneme testi hazırla.
+- Tek bir HTML dosyası olsun, internetsiz de çalışsın. Adı deneme-testi.html olsun.
+- 20 soru olsun. Yarısı şu zayıf konularımdan gelsin: [zayıf konuların].
+- Soruları ve şıkları İngilizce, açıklamaları Türkçe yaz.
+- İki mod olsun. Çalışma modunda cevap ve açıklama hemen görünsün, sınav modunda en sonda açılsın.
+- Bitince puanımı ve yanlış yaptığım konuları göster.
+- Notta olmayan bir şey sorma. Hesap sorularının cevabını yazmadan önce tekrar hesapla.
+
+[notunu buraya yapıştır]</div>
+    <div class="btns"><button class="btn" type="button" data-copy="Aşağıda sınav notum var. Bu nottan tarayıcıda açılan, tıklayarak çözebileceğim bir deneme testi hazırla.
+- Tek bir HTML dosyası olsun, internetsiz de çalışsın. Adı deneme-testi.html olsun.
+- 20 soru olsun. Yarısı şu zayıf konularımdan gelsin: [zayıf konuların].
+- Soruları ve şıkları İngilizce, açıklamaları Türkçe yaz.
+- İki mod olsun. Çalışma modunda cevap ve açıklama hemen görünsün, sınav modunda en sonda açılsın.
+- Bitince puanımı ve yanlış yaptığım konuları göster.
+- Notta olmayan bir şey sorma. Hesap sorularının cevabını yazmadan önce tekrar hesapla.
+
+[notunu buraya yapıştır]">İsteği kopyala</button></div>
+    <p>Testin hazırlanması birkaç dakika sürebilir. Bu istekle, örnek bir ekonomi dersinden çıkan testi kendin dene:</p>
+    <div class="btns"><a class="btn ghost" href="/sinav-araclari/ornek-test/">Örnek testi aç</a></div>
+    <p>Önce çalışma modunda çöz. Bir gün sonra aynı testi sınav modunda tekrarla.</p>
+  </section>
+  <section class="tool">
+    <h2>Takılırsan</h2>
+    <ul class="yol">
+      <li><b>“markitdown” komutu bulunamadı diyor</b>Terminali kapatıp yeniden aç. Düzelmezse <b style="display:inline;font-size:inherit">uv tool update-shell</b> yaz, bir kez daha kapatıp aç.</li>
+      <li><b>Slayt dosyasını bulamıyor</b>Terminale <b style="display:inline;font-size:inherit">cd</b> yaz, bir boşluk bırak, dosyanın olduğu klasörü pencereye sürükle ve Enter’a bas.</li>
+      <li><b>Metin bomboş çıktı</b>Slaytlar büyük ihtimalle resim. Ekran görüntülerini Claude’a yükle, notu onlardan iste.</li>
+      <li><b>Bütün soruları birden sordu</b>“Dur. Sadece ilk soruyu sor ve cevabımı bekle.” yaz.</li>
+      <li><b>Test dosyasını bulamıyorsun</b>“Dosyayı nereye kaydettin? Tarayıcıda aç.” yaz. Senden izin isterse ne yapacağını okuyup onayla.</li>
+    </ul>
+    <div class="try"><b>Çalışmadan önce kontrol et</b>Dört araç da yanlış yapabilir. Formülleri ve tanımları slaytla karşılaştır. Bir cevap sana ters geliyorsa slayta güven, sonra hocana sor.</div>
+  </section>
+</main>
+<!-- sonra --><section class="sonra wrap"><h2>Sonra bunlara bak</h2><ul class="idx"><li><a href="/excel-promptlari/"><span class="k">EXCEL</span><span class="t">Formül ezberlemeden Excel</span><span class="d">Formül isteme şablonu ve 5 hazır istek.</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/google-araclari/"><span class="k">GOOGLE</span><span class="t">Ders slaytından 10 soru</span><span class="d">3 ücretsiz Google aracı, ilk denemeler.</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/cv-promptu/"><span class="k">CV</span><span class="t">Bir ilan seç, CV’ni ona göre düzenle</span><span class="d">Uydurma eklemeyen hazır istek.</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul><a class="hepsi" href="/#rehberler">Bütün rehberleri gör</a></section><!-- /sonra -->
+<footer class="follow">
+  <div class="wrap">
+    <div class="serif">Sınavı yaklaşan arkadaşına gönder.</div>
+    <p>Her gün bir yapay zekâ ipucu paylaşıyorum. Takipte kal: <a class="ig" href="https://www.instagram.com/itskeremozdemir/">@itskeremozdemir</a></p>
+    <div class="btns">
+      <button class="btn" type="button" id="share">Bu sayfayı gönder</button>
+      <a class="btn ghost" href="https://www.instagram.com/itskeremozdemir/">Instagram’da takip et</a>
+    </div>
+    <img src="/img/baski.webp" width="640" height="640" alt="" loading="lazy">
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const toast = document.getElementById('toast');
+let t;
+function say(msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('on'), 1800); }
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); say('Kopyalandı'); }
+  catch (e) { prompt('Kopyala:', text); }
+}
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copy(b.dataset.copy)));
+document.getElementById('share').addEventListener('click', async () => {
+  const url = 'https://keremozdemir12.github.io/sinav-araclari/';
+  if (navigator.share) {
+    try { await navigator.share({ title: "Sınava 4 yapay zekâ aracıyla çalış", url }); } catch (e) {}
+  } else { copy(url); }
+});
+</script>
+</body>
+</html>
