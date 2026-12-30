@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7 terimle gerçekçi 3D sahne</title>
+<meta name="description" content="Videodaki vapur için 7 terim, kopyalanacak istemler ve her adımda ne görmen gerektiği.">
+<meta name="theme-color" content="#782328">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://keremozdemir12.github.io/vapur-sahnesi/">
+<link rel="icon" type="image/png" sizes="96x96" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/YoungSerif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/rehber.css">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://keremozdemir12.github.io/vapur-sahnesi/">
+<meta property="og:title" content="7 terimle gerçekçi 3D sahne">
+<meta property="og:description" content="Bir vapuru adım adım gerçekçi yapan 7 istem. Kerem Özdemir">
+<!-- og --><meta property="og:image" content="https://keremozdemir12.github.io/img/og/vapur-sahnesi.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="7 terimle gerçekçi 3D sahne">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image"><!-- /og -->
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <nav aria-label="Site"><a class="ad" href="/">Kerem Özdemir</a><a href="/#rehber-vapur-sahnesi"><span aria-hidden="true">←</span> Rehberlere dön</a></nav>
+    <span class="key">VAPUR</span>
+    <h1>7 terimle gerçekçi 3D sahne</h1>
+    <p>“Gerçekçi yap” demek yerine neyi istediğini adıyla söyle. Videodaki vapurun 7 adımı burada: istemi kopyala, gönder, sonucu karşılaştır. Kod bilmen gerekmiyor.</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="tool">
+    <h2>Başlangıç: sade vapur</h2>
+    <p>Bilgisayarda Claude, ChatGPT ya da Gemini’da yeni bir sohbet aç ve bunu gönder:</p>
+    <div class="prompt">three.js ile tek bir HTML dosyası yaz. Sahnede denizin ortasında ilerleyen bir İstanbul vapuru olsun: siyah gövde, iki katlı beyaz üst yapı, pencereler, sarı baca. Arkada tepeli bir şehir silüeti ve camiler görünsün. Bütün modelleri kodla geometriden kur, dışarıdan model ya da görsel dosyası yükleme. three.js’i importmap ile CDN’den al. Kamera vapurun arkasından yavaşça dönsün. Şimdilik ışık, su ve gökyüzü en sade haliyle kalsın, onları sırayla ekleyeceğiz. Dosya çift tıklayınca tarayıcıda açılmalı.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="three.js ile tek bir HTML dosyası yaz. Sahnede denizin ortasında ilerleyen bir İstanbul vapuru olsun: siyah gövde, iki katlı beyaz üst yapı, pencereler, sarı baca. Arkada tepeli bir şehir silüeti ve camiler görünsün. Bütün modelleri kodla geometriden kur, dışarıdan model ya da görsel dosyası yükleme. three.js’i importmap ile CDN’den al. Kamera vapurun arkasından yavaşça dönsün. Şimdilik ışık, su ve gökyüzü en sade haliyle kalsın, onları sırayla ekleyeceğiz. Dosya çift tıklayınca tarayıcıda açılmalı.">Kopyala</button></div>
+    <p>Gelen kodun tamamını kopyala, düz metin olarak <b>vapur.html</b> adıyla kaydet ve dosyaya çift tıkla. Sahne tarayıcıda açılır. three.js internetten yüklendiği için bağlantın açık olsun.</p>
+    <img src="0.jpg" width="1400" height="788" alt="Işıksız, düz mavi denizde sade bir vapur" loading="lazy">
+    <p class="why">Mavi bir deniz ve sade bir vapur görüyorsan devam et. Bu aşamada çizgi film gibi durması normal.</p>
+  </section>
+  <section class="tool">
+    <h2>Adımları tek tek gönder</h2>
+    <p>Aynı sohbette sırayla ilerle. Her adımdan sonra yeni kodu dosyana yapıştır, kaydet, sayfayı yenile ve bak. Yedisini birden gönderirsen neyin bozulduğunu bulamazsın.</p>
+    <p>Çalışan her sürümü ayrı adla sakla: vapur-1.html, vapur-2.html. Bir adım bozulursa öncekine dönersin.</p>
+  </section>
+  <section class="tool">
+    <h2><span class="n">1</span>Normal map</h2>
+    <p>Düz mavi yüzeyin kabarık görünmesini sağlar. Su hâlâ düz, sadece ışığı dalgalıymış gibi yansıtır.</p>
+    <img src="1.jpg" width="1400" height="788" alt="Suyun yüzeyinde küçük dalgalar var" loading="lazy">
+    <div class="prompt">Suya normal map ekle. Dalga dokusunu dosyadan yükleme, kodla üret. İki katmanı farklı hız ve yönde kaydır ki dalgalar tekrar ediyormuş gibi durmasın. Vapura göre gerçekçi boyda olsunlar. Başka hiçbir şeyi değiştirme.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="Suya normal map ekle. Dalga dokusunu dosyadan yükleme, kodla üret. İki katmanı farklı hız ve yönde kaydır ki dalgalar tekrar ediyormuş gibi durmasın. Vapura göre gerçekçi boyda olsunlar. Başka hiçbir şeyi değiştirme.">Kopyala</button></div>
+    <p class="why">Dalgalar kayıyor ama vapur yanlarında oyuncak gibi kalmıyorsa oldu. Dalgalar fazla iriyse “dalgaları yarı boya indir” yaz.</p>
+  </section>
+  <section class="tool">
+    <h2><span class="n">2</span>Planar reflection</h2>
+    <p>Suyu aynaya çevirir: vapur ve şehir suda ters görünür.</p>
+    <img src="2.jpg" width="1400" height="788" alt="Vapur ve şehir suya yansıyor" loading="lazy">
+    <div class="prompt">Su yüzeyine planar reflection ekle: vapur, şehir ve gökyüzü suda yansısın. Yansımayı dalgaların normal map’i ile boz. Fresnel kullan: uzakta yansıma güçlü, kameraya yakın yerde suyun kendi rengi görünsün. Başka hiçbir şeyi değiştirme.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="Su yüzeyine planar reflection ekle: vapur, şehir ve gökyüzü suda yansısın. Yansımayı dalgaların normal map’i ile boz. Fresnel kullan: uzakta yansıma güçlü, kameraya yakın yerde suyun kendi rengi görünsün. Başka hiçbir şeyi değiştirme.">Kopyala</button></div>
+    <p class="why">Vapurun hemen altında dalgalarla bozulan bir yansıma görüyorsan oldu. Yansıma cam gibi düzse “yansımayı dalgalarla daha çok boz” yaz.</p>
+  </section>
+  <section class="tool">
+    <h2><span class="n">3</span>HDRI sky</h2>
+    <p>Gökyüzünü ışık kaynağı yapar. En büyük değişim bu adımda gelir, çünkü vapurun ve suyun rengi artık gökten gelir.</p>
+    <img src="3.jpg" width="1400" height="788" alt="Gün batımı göğü, suya ve vapura vuran turuncu ışık" loading="lazy">
+    <div class="prompt">Gökyüzünü HDRI sky gibi kur: gün batımı, ufka yakın alçak güneş, turuncudan maviye geçen gök ve bulutlar. Dosya yükleme, kodla üret. Aynı gökyüzünü environment map olarak kullan ki vapurun ve suyun ışığı ondan gelsin. Güneş ışığının yönü ve rengi gökyüzündeki güneşle aynı olsun. Başka hiçbir şeyi değiştirme.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="Gökyüzünü HDRI sky gibi kur: gün batımı, ufka yakın alçak güneş, turuncudan maviye geçen gök ve bulutlar. Dosya yükleme, kodla üret. Aynı gökyüzünü environment map olarak kullan ki vapurun ve suyun ışığı ondan gelsin. Güneş ışığının yönü ve rengi gökyüzündeki güneşle aynı olsun. Başka hiçbir şeyi değiştirme.">Kopyala</button></div>
+    <p class="why">Güneş hangi yandaysa vapurun o yanı sıcak renkteyse oldu. Vapur hâlâ öğlen ışığındaysa “environment map’i bütün malzemelere uygula” yaz.</p>
+  </section>
+  <section class="tool">
+    <h2><span class="n">4</span>Soft shadows</h2>
+    <p>Katların, bacanın ve korkulukların gölgesini ekler. Vapur kâğıttan kesilmiş gibi durmaz.</p>
+    <img src="4.jpg" width="1400" height="788" alt="Vapurun katları arasında yumuşak gölgeler" loading="lazy">
+    <div class="prompt">Soft shadows ekle: vapurun katları, bacası ve korkulukları kendi üstüne yumuşak kenarlı gölge düşürsün. Köşelere ve saçak altlarına ambient occlusion ver. Gölgeler simsiyah olmasın, gökyüzünün rengini alsın. Başka hiçbir şeyi değiştirme.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="Soft shadows ekle: vapurun katları, bacası ve korkulukları kendi üstüne yumuşak kenarlı gölge düşürsün. Köşelere ve saçak altlarına ambient occlusion ver. Gölgeler simsiyah olmasın, gökyüzünün rengini alsın. Başka hiçbir şeyi değiştirme.">Kopyala</button></div>
+    <p class="why">Üst katın altı belirgin biçimde koyulaştıysa oldu. Yüzeyde çizgi çizgi gölge çıkarsa “shadow bias değerini düzelt” yaz.</p>
+  </section>
+  <section class="tool">
+    <h2><span class="n">5</span>Volumetric light</h2>
+    <p>Havaya sis koyar ve güneşi o sise yayar. Uzaktaki binalar solar, sahne derinleşir.</p>
+    <img src="5.jpg" width="1400" height="788" alt="Şehir güneşli sisin arkasında soluklaşıyor" loading="lazy">
+    <div class="prompt">Volumetric light ekle: güneşin çevresinde ışık sise yayılsın. Uzaktaki binalar sisin içinde açılıp güneşin rengini alsın, yakındaki vapur net kalsın. Sis suya yakın yerde daha yoğun olsun. Başka hiçbir şeyi değiştirme.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="Volumetric light ekle: güneşin çevresinde ışık sise yayılsın. Uzaktaki binalar sisin içinde açılıp güneşin rengini alsın, yakındaki vapur net kalsın. Sis suya yakın yerde daha yoğun olsun. Başka hiçbir şeyi değiştirme.">Kopyala</button></div>
+    <p class="why">Arkadaki şehir soluk, vapur netse oldu. Her yer sütlü görünüyorsa “sisi yarıya indir, vapura dokunma” yaz.</p>
+  </section>
+  <section class="tool">
+    <h2><span class="n">6</span>Particles</h2>
+    <p>Hareket eden küçük şeyleri ekler: köpük, duman, martılar.</p>
+    <img src="6.jpg" width="1400" height="788" alt="Vapurun arkasında köpük izi, havada martılar" loading="lazy">
+    <div class="prompt">Particles ekle: vapurun arkasında dağılan köpük izi, bacadan rüzgârla savrulan ince duman ve çevrede uçan birkaç martı. Köpük suyun üstüne yapışık dursun, top top görünmesin. Başka hiçbir şeyi değiştirme.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="Particles ekle: vapurun arkasında dağılan köpük izi, bacadan rüzgârla savrulan ince duman ve çevrede uçan birkaç martı. Köpük suyun üstüne yapışık dursun, top top görünmesin. Başka hiçbir şeyi değiştirme.">Kopyala</button></div>
+    <p class="why">Köpük vapurun arkasında açılıp kayboluyorsa oldu. Beyaz toplar görüyorsan “köpüğü su yüzeyinde yumuşak bir doku olarak çiz” yaz.</p>
+  </section>
+  <section class="tool">
+    <h2><span class="n">7</span>Color grade</h2>
+    <p>Bütün renkleri aynı filmdenmiş gibi birbirine yaklaştırır.</p>
+    <img src="7.jpg" width="1400" height="788" alt="Renkleri birbirine uyan son görüntü" loading="lazy">
+    <div class="prompt">Son görüntüye color grade ekle: ACES tone mapping, gölgelerde hafif lacivert, ışıklarda sıcak turuncu, parlak yerlerde az bloom, kenarlarda hafif kararma ve çok ince film greni. Abartma, yüzey ayrıntısı kaybolmasın. Başka hiçbir şeyi değiştirme.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="Son görüntüye color grade ekle: ACES tone mapping, gölgelerde hafif lacivert, ışıklarda sıcak turuncu, parlak yerlerde az bloom, kenarlarda hafif kararma ve çok ince film greni. Abartma, yüzey ayrıntısı kaybolmasın. Başka hiçbir şeyi değiştirme.">Kopyala</button></div>
+    <p class="why">Gölgeler hafif lacivert, ışıklar sıcaksa oldu. Görüntü karardıysa ya da ayrıntılar kaybolduysa “etkiyi yarıya indir” yaz.</p>
+  </section>
+  <section class="tool">
+    <h2>İlk denemede ne çıkar?</h2>
+    <p>Bu istemler 30 Aralık 2026’da Gemini 4 Neon’a sırayla verildi. Soldaki başlangıç, sağdaki yedinci adımın sonu. Aradaki koda elle dokunulmadı.</p>
+    <img src="deneme.jpg" width="1400" height="788" alt="Aynı istemlerin ilk denemesi: solda düz ışıkta sade vapur, sağda gün batımında yansımalı vapur" loading="lazy">
+    <p>Videodaki vapur bundan daha ayrıntılı, çünkü bu yedi adımdan sonra tur tur düzeltildi. Sen de ekran görüntüsünü sohbete yükleyip şunu yazarak devam edebilirsin:</p>
+    <div class="prompt">Ekran görüntüsü ekte. Bu sahneyi gerçek bir vapur fotoğrafıyla karşılaştır. En yapay duran üç şeyi sırala, sonra sadece birincisini düzelt. Başka hiçbir şeyi değiştirme.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="Ekran görüntüsü ekte. Bu sahneyi gerçek bir vapur fotoğrafıyla karşılaştır. En yapay duran üç şeyi sırala, sonra sadece birincisini düzelt. Başka hiçbir şeyi değiştirme.">Kopyala</button></div>
+  </section>
+  <section class="tool">
+    <h2>Kendi sahneni kur</h2>
+    <p>Köşeli parantezleri değiştir, sonra aynı yedi adımı uygula. Adımlardaki vapur ve su yerine kendi nesneni ve zeminini yaz:</p>
+    <div class="prompt">three.js ile tek bir HTML dosyası yaz. Sahnede <mark>[yağmurlu bir sokakta duran kırmızı bir tramvay]</mark> olsun. Arkada <mark>[eski taş binalar ve sokak lambaları]</mark> görünsün. Bütün modelleri kodla geometriden kur, dışarıdan model ya da görsel dosyası yükleme. three.js’i importmap ile CDN’den al. Kamera <mark>[tramvayın]</mark> çevresinde yavaşça dönsün. Şimdilik ışık, zemin ve gökyüzü en sade haliyle kalsın, onları sırayla ekleyeceğiz. Dosya çift tıklayınca tarayıcıda açılmalı.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="three.js ile tek bir HTML dosyası yaz. Sahnede [yağmurlu bir sokakta duran kırmızı bir tramvay] olsun. Arkada [eski taş binalar ve sokak lambaları] görünsün. Bütün modelleri kodla geometriden kur, dışarıdan model ya da görsel dosyası yükleme. three.js’i importmap ile CDN’den al. Kamera [tramvayın] çevresinde yavaşça dönsün. Şimdilik ışık, zemin ve gökyüzü en sade haliyle kalsın, onları sırayla ekleyeceğiz. Dosya çift tıklayınca tarayıcıda açılmalı.">Kopyala</button></div>
+    <div class="cift">
+      <div class="no"><b>Böyle yazma</b>“Sokağı daha gerçekçi yap.”</div>
+      <div><b>Böyle yaz</b>“Islak zemine planar reflection ekle: tramvay ve sokak lambaları yerde yansısın. Başka hiçbir şeyi değiştirme.”</div>
+    </div>
+  </section>
+  <section class="tool">
+    <h2>Takılırsan</h2>
+    <ul class="yol">
+      <li><b>Sahne yerine kod görünüyor</b>Dosya düz metin olarak kaydedilmemiş. Mac’te TextEdit’te önce Biçim → Düz Metin Yap’ı seç, Windows’ta Not Defteri’nde kayıt türünü “Tüm dosyalar” yap. Adı .html ile bitsin.</li>
+      <li><b>Sayfa bembeyaz ya da simsiyah</b>Tarayıcıda F12’ye bas (Mac’te Cmd + Option + J), Console’daki kırmızı yazıyı kopyala ve sohbete yapıştır. “Bu hatayı düzelt, dosyanın tamamını yeniden ver” yaz.</li>
+      <li><b>Kod yarıda kesildi</b>“Kaldığın yerden devam et” yaz. Parçaları birleştirmekte zorlanırsan “dosyanın tamamını tek seferde ver” de.</li>
+      <li><b>Sahne takılıyor</b>“Yansıma ve gölge çözünürlüğünü yarıya indir, piksel oranını en fazla 1,5 yap” yaz.</li>
+      <li><b>Bir adım öncekini bozdu</b>Son çalışan dosyanı sohbete yükle, adımı yeniden gönder.</li>
+    </ul>
+  </section>
+</main>
+<!-- sonra --><section class="sonra wrap"><h2>Sonra bunlara bak</h2><ul class="idx"><li><a href="/katman-promptlari/"><span class="k">BANANA</span><span class="t">Fotoğrafını katmanlara ayır</span><span class="d">Tek parçayı değiştiren 5 hazır istek.</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/fotograf-promptu/"><span class="t">Aynı fotoğrafla Tokyo’da</span><span class="d">Yüzün aynı kalıyor, sahne değişiyor.</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/17-gun/"><span class="k">PLAN</span><span class="t">Bir kafe uygulaması, 17 gün</span><span class="d">Gün gün takvim, mimari ve kontrol listesi.</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul><a class="hepsi" href="/#rehberler">Bütün rehberleri gör</a></section><!-- /sonra -->
+<footer class="follow">
+  <div class="wrap">
+    <div class="serif">Yapay zekâya “daha gerçekçi yap” yazan arkadaşına gönder.</div>
+    <p>Her gün bir yapay zekâ ipucu paylaşıyorum. Takipte kal: <a class="ig" href="https://www.instagram.com/itskeremozdemir/">@itskeremozdemir</a></p>
+    <div class="btns">
+      <button class="btn" type="button" id="share">Bu sayfayı gönder</button>
+      <a class="btn ghost" href="https://www.instagram.com/itskeremozdemir/">Instagram’da takip et</a>
+    </div>
+    <img src="/img/baski.webp" width="640" height="640" alt="" loading="lazy">
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const toast = document.getElementById('toast');
+let t;
+function say(msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('on'), 1800); }
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); say('Kopyalandı'); }
+  catch (e) { prompt('Kopyala:', text); }
+}
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copy(b.dataset.copy)));
+document.getElementById('share').addEventListener('click', async () => {
+  const url = 'https://keremozdemir12.github.io/vapur-sahnesi/';
+  if (navigator.share) {
+    try { await navigator.share({ title: "7 terimle gerçekçi 3D sahne", url }); } catch (e) {}
+  } else { copy(url); }
+});
+</script>
+</body>
+</html>
